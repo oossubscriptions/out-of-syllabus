@@ -48,7 +48,7 @@
       T('heading', 'Heading'),
       LIST('items', 'Questions', [T('q', 'Question'), L('a', 'Answer')], { min: 2, max: 10, one: 'question', title: 'q', blank: { q: '', a: '' } })] },
     { key: 'contact', n: '08', label: 'Contact', help: 'How people reach you.', fields: [
-      T('heading', 'Heading'), T('phone', 'Phone'), T('email', 'Email that receives briefs'),
+      T('heading', 'Heading'), T('phone', 'Phone'), T('email', 'Email that receives briefs', { hint: 'If you change this, the form service emails the new address a one-time link to confirm it. Briefs arrive only after that link is clicked.' }),
       T('instagram', 'Instagram link'), T('linkedin', 'LinkedIn link'), T('youtube', 'YouTube link')] },
   ];
 
