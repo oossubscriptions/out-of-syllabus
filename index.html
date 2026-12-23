@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Out of Syllabus Productions | The scan: video ads, brand films and content</title>
+<meta name="description" content="Out of Syllabus Productions is a video production house in Bengaluru making video ads, brand films and digital content. Walk through a point-for-point scan of one of our sets.">
+<meta name="theme-color" content="#056061">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://static.wixstatic.com" crossorigin>
+<link rel="preconnect" href="https://video.wixstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Martian+Mono:wght@300;400;500&family=Michroma&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>(function(d){d.classList.add('js');try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||innerHeight<560)d.classList.add('flat')}catch(e){d.classList.add('flat')}})(document.documentElement)</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js"}}</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- the world: everything here is decoration, the content lives in <main> -->
+<canvas class="world" id="world" aria-hidden="true"></canvas>
+<div class="vig" aria-hidden="true"></div>
+<div class="tags" id="tags" aria-hidden="true"></div>
+<svg class="leader" id="leader" aria-hidden="true" focusable="false">
+  <path class="leader__line" d=""/>
+  <g class="leader__mark">
+    <circle r="7"/>
+    <path d="M-13 0h-7M13 0h7M0-13v-7M0 13v7"/>
+    <text x="16" y="-12"></text>
+  </g>
+</svg>
+
+<div class="boot" id="boot" aria-hidden="true">
+  <p class="boot__label">Scanning set</p>
+  <p class="boot__pct"><span id="boot-pct">000</span><i>%</i></p>
+  <div class="boot__bar"><span id="boot-bar"></span></div>
+</div>
+<button type="button" class="skipintro" id="skip-intro" hidden>Skip intro <kbd>Esc</kbd></button>
+
+<header class="hud" id="hud">
+  <a class="hud__logo" href="#top" aria-label="Out of Syllabus Productions, back to the start">
+    <img src="logo.svg" alt="" width="64" height="24">
+    <span>Scan 0427</span>
+  </a>
+  <a class="btn btn--acc hud__cta" href="#contact">Start a project</a>
+</header>
+
+<nav class="rail" id="rail" aria-label="Stops on the set">
+  <div class="walk boot-hide" id="walk">
+    <button type="button" class="walk__btn" id="nav-prev" aria-label="Previous stop" aria-disabled="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3 5 8l5 5"/></svg></button>
+    <button type="button" class="walk__now" id="nav-now" aria-expanded="false" aria-controls="sheet"><b id="ro-n">01</b><i>/ 08</i><span id="ro-stop">Set overview</span><svg class="walk__caret" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 10l4-4 4 4"/></svg><span class="vh">, show all stops</span></button>
+    <button type="button" class="walk__btn" id="nav-next" aria-label="Next stop"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3l5 5-5 5"/></svg></button>
+  </div>
+  <div class="sheet" id="sheet">
+    <p class="sheet__title" aria-hidden="true">Stops on the set <span>Tap a stop or the plan</span></p>
+    <div class="map" id="map"></div>
+  <ol id="rail-list">
+    <li><a href="#top"><b>01</b><span>Set <i>Overview</i></span></a></li>
+    <li><a href="#services"><b>02</b><span>Lights <i>Services</i></span></a></li>
+    <li><a href="#work"><b>03</b><span>Camera <i>Work</i></span></a></li>
+    <li><a href="#numbers"><b>04</b><span>Monitor <i>Numbers</i></span></a></li>
+    <li><a href="#process"><b>05</b><span>Slate <i>Process</i></span></a></li>
+    <li><a href="#people"><b>06</b><span>Chairs <i>People</i></span></a></li>
+    <li><a href="#faq"><b>07</b><span>Notes <i>FAQ</i></span></a></li>
+    <li><a href="#contact"><b>08</b><span>Plan <i>Contact</i></span></a></li>
+  </ol>
+  </div>
+  <p class="vh" id="live" aria-live="polite"></p>
+</nav>
+
+<aside class="inst boot-hide" id="inst" aria-label="Scan viewer controls">
+  <dl class="inst__read" aria-hidden="true">
+    <div><dt>Site</dt><dd>Bengaluru 12.97°N 77.59°E</dd></div>
+    <div><dt>Points</dt><dd id="ro-pts">0</dd></div>
+    <div class="inst__facts"><dt>Delivered</dt><dd>1,150+ assets · 140+ briefs · 50+ brands</dd></div>
+    <div><dt>Eye</dt><dd id="ro-xyz">X 0.00 Y 0.00 Z 0.00</dd></div>
+  </dl>
+  <div class="inst__tools">
+    <button type="button" class="tool" id="tour" aria-pressed="false"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path class="i-play" d="M2 1l7 4-7 4z"/><path class="i-pause" d="M2 1h2.2v8H2zM5.8 1H8v8H5.8z"/></svg><span>Play tour</span><i class="tool__bar" aria-hidden="true"></i></button>
+    <button type="button" class="tool tool--keys" id="keys-btn" aria-expanded="false" aria-controls="keys"><span>Keys</span></button>
+    <div class="mode" role="group" aria-label="Colour the scan by">
+      <button type="button" class="is-on" aria-pressed="true" data-mode="points"><span>Points</span></button>
+      <button type="button" aria-pressed="false" data-mode="depth"><span>Depth</span></button>
+      <button type="button" aria-pressed="false" data-mode="thermal"><span>Thermal</span></button>
+    </div>
+  </div>
+  <div class="keys" id="keys" role="region" aria-label="Keyboard and pointer controls" hidden>
+    <dl>
+      <div><dt><kbd>↑</kbd><kbd>↓</kbd></dt><dd>Previous or next stop</dd></div>
+      <div><dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Step through a stop</dd></div>
+      <div><dt><kbd>1</kbd>–<kbd>8</kbd></dt><dd>Jump to a stop</dd></div>
+      <div><dt><kbd>M</kbd></dt><dd>Points, depth or thermal</dd></div>
+      <div><dt><kbd>T</kbd></dt><dd>Play or pause the tour</dd></div>
+      <div><dt>Drag</dt><dd>Look around</dd></div>
+      <div><dt>Click</dt><dd>Fly to an object, open a take large</dd></div>
+    </dl>
+  </div>
+</aside>
+
+<main id="main">
+
+  <!-- 00 · TITLE: the name, standing in the points that become the set. The name itself is drawn by the viewer; without it this card is not shown -->
+  <section class="gate" id="gate" aria-label="Title">
+    <div class="gate__stage">
+      <p class="vh">Out of Syllabus Productions</p>
+      <p class="gate__kicker">Video production house · Bengaluru</p>
+      <div class="gate__copy">
+        <p class="gate__sub" aria-hidden="true">Productions</p>
+        <p class="gate__line">Every point in this name is a point of one of our sets. Scroll, and it goes back where it belongs.</p>
+        <p class="gate__cta">
+          <button type="button" class="btn btn--acc" id="gate-in">Step inside</button>
+          <button type="button" class="btn" id="gate-tour">Play the tour</button>
+        </p>
+      </div>
+      <p class="gate__cue" aria-hidden="true"><i></i>Scroll</p>
+    </div>
+  </section>
+
+  <!-- 01 · SET OVERVIEW -->
+  <section class="stop stop--top" id="top" data-stop="0" style="--len:1.7" aria-labelledby="h-top" tabindex="-1">
+    <div class="stage">
+      <div class="panel panel--l panel--hero boot-hide" data-panel>
+        <p class="eyebrow"><b>01</b> Out of Syllabus Productions · Bengaluru</p>
+        <h1 id="h-top">Step inside <br>the shoot.</h1>
+        <p class="lede">Video ads, brand films and digital content, made out of syllabus. This is one of our sets, scanned point for point. Walk it before you book it.</p>
+        <p class="cta">
+          <a class="btn btn--acc" href="#contact">Start a project</a>
+          <a class="btn" href="#services">Walk the set</a>
+        </p>
+      </div>
+      <figure class="feed boot-hide" id="feed" data-feed>
+        <figcaption>
+          <span class="feed__live"><i></i>Monitor feed<em> · Showreel</em></span>
+          <button type="button" class="feed__snd" id="snd" aria-pressed="false">Sound off</button>
+        </figcaption>
+        <video id="reel" muted loop playsinline preload="none" crossorigin="anonymous"
+          data-showreel="b97e65_7ebdad2bb691494b95f36db75bb30f95"
+          poster="https://static.wixstatic.com/media/b97e65_7ebdad2bb691494b95f36db75bb30f95f003.jpg/v1/fill/w_960,h_540,al_c,q_80/a.jpg"
+          aria-label="Out of Syllabus Productions showreel"></video>
+      </figure>
+      <p class="hint boot-hide" aria-hidden="true"><i></i>Scroll to walk · Drag to look around</p>
+    </div>
+  </section>
+
+  <!-- 02 · LIGHTS = SERVICES -->
+  <section class="stop" id="services" data-stop="1" style="--len:2.9" aria-labelledby="h-services" tabindex="-1">
+    <div class="stage">
+      <div class="panel panel--r" data-panel>
+        <header class="panel__head">
+          <p class="eyebrow"><b>02</b> Lights · Services</p>
+          <h2 id="h-services">Three lights. Three things we make.</h2>
+          <p class="sub">Every lamp on this set is a service. Scroll to switch them on.</p>
+        </header>
+        <ol class="steps" data-steps="stack">
+          <li class="step svc" data-label="Video ads">
+            <img class="svc__img" src="https://static.wixstatic.com/media/b97e65_ed986814c389450aac65225135d9641df003.jpg/v1/fill/w_270,h_480,al_c,q_80/a.jpg" alt="Still from an Out of Syllabus video ad" width="270" height="480" loading="lazy" decoding="async">
+            <div>
+              <p class="step__tag">L1 · Key light</p>
+              <h3>Video ads</h3>
+              <p>Ads built for the feed and the big screen, from one hero film to the cut-downs that follow it.</p>
+              <ul class="chips"><li>Feed</li><li>Big screen</li><li>Cut-downs</li></ul>
+            </div>
+          </li>
+          <li class="step svc" data-label="Brand films">
+            <img class="svc__img" src="https://static.wixstatic.com/media/b97e65_fb0ebda9eaa34cf49c081359d3c8d886f003.jpg/v1/fill/w_270,h_480,al_c,q_80/a.jpg" alt="Still from an Out of Syllabus brand film" width="270" height="480" loading="lazy" decoding="async">
+            <div>
+              <p class="step__tag">L2 · Fill light</p>
+              <h3>Brand films</h3>
+              <p>Narrative, conceptual or stop motion. Whatever shape the story needs, with production value to match.</p>
+              <ul class="chips"><li>Narrative</li><li>Conceptual</li><li>Stop motion</li></ul>
+            </div>
+          </li>
+          <li class="step svc" data-label="Digital content">
+            <img class="svc__img" src="https://static.wixstatic.com/media/dd482e_674d8ec1df12433f9c475c54150ce64df003.jpg/v1/fill/w_270,h_480,al_c,q_80/a.jpg" alt="Still from an Out of Syllabus social series" width="270" height="480" loading="lazy" decoding="async">
+            <div>
+              <p class="step__tag">L3 · Back light</p>
+              <h3>Digital content</h3>
+              <p>Social-first series and reels that feel like entertainment first and marketing second.</p>
+              <ul class="chips"><li>Series</li><li>Reels</li><li>Social-first</li></ul>
+            </div>
+          </li>
+        </ol>
+        <footer class="panel__foot">
+          <span class="count" data-count aria-hidden="true">01 / 03</span>
+          <span class="ticks" data-ticks></span>
+        </footer>
+        <p class="aside">Off the lighting plan: if it's a voiceover you need, or consultancy for your in-house video team, we handle that too.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · CAMERA = WORK -->
+  <section class="stop" id="work" data-stop="2" data-phase="title" style="--len:6.2" aria-labelledby="h-work" tabindex="-1">
+    <div class="stage">
+      <div class="panel panel--l panel--slim panel--fly" data-panel>
+        <header class="panel__head">
+          <p class="eyebrow"><b>03</b> Camera A · Work</p>
+          <h2 id="h-work">Selected takes</h2>
+          <p class="sub step tk-lede" data-label="the title">Ten takes<span class="tk-mo">, hung down the camera's line of sight. Scroll to fly through them, and open any take</span><span class="tk-fl">. Open any take</span> to see it large.</p>
+        </header>
+        <ol class="steps takes" data-steps="stack">
+          <li class="step take" data-label="Take 01" data-media="dd482e_00cfd093b1aa4048b240c1b1c8132e65~mv2.jpg"><img src="https://static.wixstatic.com/media/dd482e_00cfd093b1aa4048b240c1b1c8132e65~mv2.jpg/v1/fill/w_480,h_270,al_c,q_80/a.jpg" alt="Still from an Out of Syllabus production, take 01" width="480" height="270" loading="lazy" decoding="async"><p class="take__n">Take <b>01</b></p><p class="take__f">16:9 · Landscape</p></li>
+          <li class="step take" data-label="Take 02" data-v data-media="b97e65_eade8ef9e9c447c69e619368380a6d21f003.jpg"><img src="https://static.wixstatic.com/media/b97e65_eade8ef9e9c447c69e619368380a6d21f003.jpg/v1/fill/w_270,h_480,al_c,q_80/a.jpg" alt="Still from an Out of Syllabus production, take 02" width="270" height="480" loading="lazy" decoding="async"><p class="take__n">Take <b>02</b></p><p class="take__f">9:16 · Vertical</p></li>
+          <li class="step take" data-label="Take 03" data-media="dd482e_3fbd937fd54d4f3cac0dfd4947cfffe8~mv2.jpg"><img src="https://static.wixstatic.com/media/dd482e_3fbd937fd54d4f3cac0dfd4947cfffe8~mv2.jpg/v1/fill/w_480,h_270,al_c,q_80/a.jpg" alt="Still from an Out of Syllabus production, take 03" width="480" height="270" loading="lazy" decoding="async"><p class="take__n">Take <b>03</b></p><p class="take__f">16:9 · Landscape</p></li>
+          <li class="step take" data-label="Take 04" data-media="dd482e_01d85573824f4d4798eec4b4af8d205f~mv2.jpg"><img src="https://static.wixstatic.com/media/dd482e_01d85573824f4d4798eec4b4af8d205f~mv2.jpg/v1/fill/w_480,h_270,al_c,q_80/a.jpg" alt="Still from an Out of Syllabus production, take 04" width="480" height="270" loading="lazy" decoding="async"><p class="take__n">Take <b>04</b></p><p class="take__f">16:9 · Landscape</p></li>
+          <li class="step take" data-label="Take 05" data-v data-media="b97e65_0bf7b566011446e99748f3874e5c2127f003.jpg"><img src="https://static.wixstatic.com/media/b97e65_0bf7b566011446e99748f3874e5c2127f003.jpg/v1/fill/w_270,h_480,al_c,q_80/a.jpg" alt="Still from an Out of Syllabus production, take 05" width="270" height="480" loading="lazy" decoding="async"><p class="take__n">Take <b>05</b></p><p class="take__f">9:16 · Vertical</p></li>
+          <li class="step take" data-label="Take 06" data-v data-media="b97e65_cbeec852211243639442432543057204f003.jpg"><img src="https://static.wixstatic.com/media/b97e65_cbeec852211243639442432543057204f003.jpg/v1/fill/w_270,h_480,al_c,q_80/a.jpg" alt="Still from an Out of Syllabus production, take 06" width="270" height="480" loading="lazy" decoding="async"><p class="take__n">Take <b>06</b></p><p class="take__f">9:16 · Vertical</p></li>
+          <li class="step take" data-label="Take 07" data-media="b97e65_0a31b1a7187e4552b6e827f490dcf483~mv2.jpg"><img src="https://static.wixstatic.com/media/b97e65_0a31b1a7187e4552b6e827f490dcf483~mv2.jpg/v1/fill/w_480,h_270,al_c,q_80/a.jpg" alt="Still from an Out of Syllabus production, take 07" width="480" height="270" loading="lazy" decoding="async"><p class="take__n">Take <b>07</b></p><p class="take__f">16:9 · Landscape</p></li>
+          <li class="step take" data-label="Take 08" data-media="dd482e_e288cd108c614aaebb4884ccf435f11e~mv2.jpg"><img src="https://static.wixstatic.com/media/dd482e_e288cd108c614aaebb4884ccf435f11e~mv2.jpg/v1/fill/w_480,h_270,al_c,q_80/a.jpg" alt="Still from an Out of Syllabus production, take 08" width="480" height="270" loading="lazy" decoding="async"><p class="take__n">Take <b>08</b></p><p class="take__f">16:9 · Landscape</p></li>
+          <li class="step take" data-label="Take 09" data-v data-media="b97e65_ed986814c389450aac65225135d9641df003.jpg"><img src="https://static.wixstatic.com/media/b97e65_ed986814c389450aac65225135d9641df003.jpg/v1/fill/w_270,h_480,al_c,q_80/a.jpg" alt="Still from an Out of Syllabus production, take 09" width="270" height="480" loading="lazy" decoding="async"><p class="take__n">Take <b>09</b></p><p class="take__f">9:16 · Vertical</p></li>
+          <li class="step take" data-label="Take 10" data-media="b97e65_a077a309cf784277b40124fb05a4f0e6~mv2.jpg"><img src="https://static.wixstatic.com/media/b97e65_a077a309cf784277b40124fb05a4f0e6~mv2.jpg/v1/fill/w_480,h_270,al_c,q_80/a.jpg" alt="Still from an Out of Syllabus production, take 10" width="480" height="270" loading="lazy" decoding="async"><p class="take__n">Take <b>10</b></p><p class="take__f">16:9 · Landscape</p></li>
+        </ol>
+        <footer class="panel__foot">
+          <span class="count" data-count aria-hidden="true">10 takes</span>
+          <span class="ticks" data-ticks></span>
+        </footer>
+      </div>
+      <div class="step cut" data-label="the end of the roll">
+        <p class="cut__k">End of roll · 10 of 1,150+</p>
+        <p class="cut__t">Cut.</p>
+        <p class="cut__p">That was ten takes out of 1,150+ delivered.</p>
+        <a class="btn btn--acc" href="#contact">Book the next take</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · MONITOR = NUMBERS + CLIENTS -->
+  <section class="stop" id="numbers" data-stop="3" style="--len:1.9" aria-labelledby="h-numbers" tabindex="-1">
+    <div class="stage">
+      <div class="panel panel--r" data-panel>
+        <header class="panel__head">
+          <p class="eyebrow"><b>04</b> Video village · Numbers</p>
+          <h2 id="h-numbers">What the monitor says.</h2>
+        </header>
+        <ul class="meters">
+          <li><b data-count-to="50">50</b><i>+</i><span>brands partnered with</span></li>
+          <li><b data-count-to="140">140</b><i>+</i><span>briefs executed</span></li>
+          <li><b data-count-to="1150">1,150</b><i>+</i><span>creative assets delivered</span></li>
+        </ul>
+        <p class="eyebrow eyebrow--sm">Signal list · 16 of the 50+ brands</p>
+        <ul class="signals">
+          <li>Samsung</li><li>Duolingo</li><li>Airtel</li><li>Fastrack</li>
+          <li>Ather</li><li>CRED</li><li>Vi-John</li><li>ASUS</li>
+          <li>Man Matters</li><li>Prime Video</li><li>SAP</li><li>Flatheads</li>
+          <li>Embassy</li><li>DaMENSCH</li><li>Yulu</li><li>WeWork</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · SLATE = PROCESS -->
+  <section class="stop" id="process" data-stop="4" style="--len:3.5" aria-labelledby="h-process" tabindex="-1">
+    <div class="stage">
+      <div class="panel panel--l" data-panel>
+        <header class="panel__head">
+          <p class="eyebrow"><b>05</b> Slate · Process</p>
+          <h2 id="h-process">Six takes from brief to delivery.</h2>
+          <p class="sub">Each scroll claps the sticks on the next one.</p>
+        </header>
+        <ol class="steps" data-steps="stack">
+          <li class="step slate" data-label="The brief"><p class="step__tag">Scene 01 · Take 1 of 6</p><h3>The brief</h3><p>We start with a clear conversation, both ways, about what you need and on what terms.</p></li>
+          <li class="step slate" data-label="Concept note"><p class="step__tag">Scene 01 · Take 2 of 6</p><h3>Concept note</h3><p>You get a written brief and concept note. Once the project and advance are confirmed, we go.</p></li>
+          <li class="step slate" data-label="Boards"><p class="step__tag">Scene 01 · Take 3 of 6</p><h3>Boards</h3><p>Storyboards and mood boards are shared before a camera comes out, so nothing is a surprise.</p></li>
+          <li class="step slate" data-label="Production"><p class="step__tag">Scene 01 · Take 4 of 6</p><h3>Production</h3><p>We shoot and edit to the timeline we promised you.</p></li>
+          <li class="step slate" data-label="First cut + 3 revisions"><p class="step__tag">Scene 01 · Take 5 of 6</p><h3>First cut + 3 revisions</h3><p>You see a first draft of the edit, with three rounds of revisions included.</p></li>
+          <li class="step slate" data-label="Delivery"><p class="step__tag">Scene 01 · Take 6 of 6</p><h3>Delivery</h3><p>Final films delivered. Payment is 50% in advance and the rest on delivery.</p></li>
+        </ol>
+        <footer class="panel__foot">
+          <span class="count" data-count aria-hidden="true">01 / 06</span>
+          <span class="ticks" data-ticks></span>
+        </footer>
+        <p class="aside">We work with clients, not for them. You keep the front seat.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · CHAIRS = PEOPLE -->
+  <section class="stop" id="people" data-stop="5" style="--len:3.1" aria-labelledby="h-people" tabindex="-1">
+    <div class="stage">
+      <div class="panel panel--r" data-panel>
+        <header class="panel__head">
+          <p class="eyebrow"><b>06</b> Chairs · People</p>
+          <h2 id="h-people">Two chairs. The names are on the back.</h2>
+        </header>
+        <ol class="steps" data-steps="stack">
+          <li class="step person" data-label="Naveen Cano">
+            <p class="step__tag">Chair 01 · Co-founder</p>
+            <h3>Naveen Cano</h3>
+            <p>The creative guy, who turns raw footage into cinematic gold and always has a story ready.</p>
+            <ul class="chips"><li>Storytelling sorcery</li><li>Idea junkie</li><li>Cultural connoisseur</li></ul>
+          </li>
+          <li class="step person" data-label="Abhishek Jayakrishnan">
+            <p class="step__tag">Chair 02 · Co-founder and director</p>
+            <h3>Abhishek Jayakrishnan</h3>
+            <p>Blends creativity with business and makes the impossible look easy.</p>
+            <ul class="chips"><li>Problem-solving ninja</li><li>Adaptability guru</li><li>Collaboration alchemy</li></ul>
+          </li>
+          <li class="step quote" data-label="Vijaya Singh, Embassy Group">
+            <p class="step__tag">Pinned note 01 · From a client</p>
+            <blockquote><p>Their understanding of the brief was bang on and with their creative process they took our narrative of #Homemakers to next level with quality production.</p></blockquote>
+            <p class="quote__by"><b>Vijaya Singh</b> DGM, Marketing &amp; Communications, Embassy Group</p>
+          </li>
+          <li class="step quote" data-label="Shivakant Menon, Decision Pinnacle">
+            <p class="step__tag">Pinned note 02 · From a client</p>
+            <blockquote><p>The team at Out Of Syllabus take their company name very seriously. When it comes to creating modern content that's relevant on today's social platforms, the boys and girls of OOS are always the best.</p></blockquote>
+            <p class="quote__by"><b>Shivakant Menon</b> Creative Director, Decision Pinnacle</p>
+          </li>
+          <li class="step quote" data-label="Mohammad AK Rao, SAP Labs India">
+            <p class="step__tag">Pinned note 03 · From a client</p>
+            <blockquote><p>The synergy of the people behind OOS made working on this project a fairly easy one, ensuring eye to detail and a delivery that we hoped for.</p></blockquote>
+            <p class="quote__by"><b>Mohammad AK Rao</b> Head, Brand &amp; Marketing, Global Events, SAP Labs India</p>
+          </li>
+        </ol>
+        <footer class="panel__foot">
+          <span class="count" data-count aria-hidden="true">01 / 05</span>
+          <span class="ticks" data-ticks></span>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · SCAN NOTES = FAQ -->
+  <section class="stop" id="faq" data-stop="6" style="--len:3.2" aria-labelledby="h-faq" tabindex="-1">
+    <div class="stage">
+      <div class="panel panel--l panel--wide" data-panel>
+        <header class="panel__head">
+          <p class="eyebrow"><b>07</b> Scan notes · FAQ</p>
+          <h2 id="h-faq">Six things people ask before stepping on set.</h2>
+        </header>
+        <ol class="steps notes" data-steps="list">
+          <li class="step note"><h3><button type="button" class="note__q" aria-expanded="false" aria-controls="n1"><b>N1</b>What kind of videos do you specialise in?</button></h3><div class="note__a" id="n1"><p>We're a creative production house with an out-of-textbook approach. Stop motion, narrative or a conceptual film: whatever you're looking for, we've got you.</p></div></li>
+          <li class="step note"><h3><button type="button" class="note__q" aria-expanded="false" aria-controls="n2"><b>N2</b>How much creative control do I have?</button></h3><div class="note__a" id="n2"><p>We work with our clients, not for them, so you have the front seat on decisions. Our team will always share inputs to make sure your idea becomes a visual treat.</p></div></li>
+          <li class="step note"><h3><button type="button" class="note__q" aria-expanded="false" aria-controls="n3"><b>N3</b>What extra services can you help with?</button></h3><div class="note__a" id="n3"><p>If it's a voiceover you need, or consultancy for your own video team, we'll handle it.</p></div></li>
+          <li class="step note"><h3><button type="button" class="note__q" aria-expanded="false" aria-controls="n4"><b>N4</b>What is the turnaround time?</button></h3><div class="note__a" id="n4"><p>Every video has different variables, so we agree the timeline once the idea is solid. If you need something on priority, we'll work around it.</p></div></li>
+          <li class="step note"><h3><button type="button" class="note__q" aria-expanded="false" aria-controls="n5"><b>N5</b>What industries have you made videos for?</button></h3><div class="note__a" id="n5"><p>Almost every one, from the corporate space to food and beverage, and we're always ready to go beyond them.</p></div></li>
+          <li class="step note"><h3><button type="button" class="note__q" aria-expanded="false" aria-controls="n6"><b>N6</b>What are your payment terms?</button></h3><div class="note__a" id="n6"><p>Once the costing is confirmed, we take a 50% advance before the project starts and the remainder when the final project is delivered.</p></div></li>
+        </ol>
+        <p class="aside">Not in the notes? <a href="#contact">Ask a human.</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 · PLAN = CONTACT -->
+  <section class="stop stop--flow" id="contact" data-stop="7" aria-labelledby="h-contact" tabindex="-1">
+    <div class="stage">
+      <div class="panel panel--r panel--form" data-panel>
+        <header class="panel__head">
+          <p class="eyebrow"><b>08</b> Floor plan · Contact</p>
+          <h2 id="h-contact">Book this set.</h2>
+          <p class="sub">Fill this in and press send. It opens in your own email app, addressed and ready to go.</p>
+        </header>
+        <form class="form" id="brief" novalidate>
+          <p class="field"><label for="f-name">Name <i aria-hidden="true">*</i></label><input id="f-name" type="text" name="name" autocomplete="name" required></p>
+          <p class="field"><label for="f-company">Company</label><input id="f-company" type="text" name="company" autocomplete="organization"></p>
+          <p class="field"><label for="f-type">Looking for</label>
+            <select id="f-type" name="type">
+              <option>A video ad</option>
+              <option>A brand film</option>
+              <option>Social content</option>
+              <option>Something we can't name yet</option>
+            </select></p>
+          <p class="field"><label for="f-when">Needed by</label><input id="f-when" type="text" name="when" placeholder="A date. Or 'yesterday'."></p>
+          <p class="field"><label for="f-budget">Budget</label><input id="f-budget" type="text" name="budget" placeholder="A rough number helps"></p>
+          <p class="field"><label for="f-email">Your email <i aria-hidden="true">*</i></label><input id="f-email" type="email" name="email" autocomplete="email" required></p>
+          <p class="field field--full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="4" placeholder="Tell us what you have in mind."></textarea></p>
+          <p class="form__msg" id="form-msg" role="alert" hidden></p>
+          <p class="form__send field--full">
+            <button class="btn btn--acc" type="submit">Send the brief</button>
+            <span>Or call <a href="tel:+919741220994">+91 97412 20994</a></span>
+          </p>
+        </form>
+        <ul class="direct">
+          <li><a href="mailto:business@outofsyllabusproductions.com">business@outofsyllabusproductions.com</a></li>
+          <li><a href="https://www.instagram.com/outofsyllabus.productions/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/company/outofsyllabusproductions/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@outofsyllabusproductions" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <footer class="end">
+      <p class="end__big">Scan complete.</p>
+      <p class="end__small">© 2026 Out of Syllabus Productions · Bengaluru · <a href="#top">Rescan from the top</a></p>
+    </footer>
+  </section>
+
+</main>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden>
+  <div class="viewer__bar">
+    <p class="viewer__title" id="viewer-title"></p>
+    <button type="button" class="btn viewer__close" id="viewer-close">Close <kbd>Esc</kbd></button>
+  </div>
+  <div class="viewer__stage" id="viewer-stage"></div>
+  <div class="viewer__nav">
+    <button type="button" class="btn" id="viewer-prev">Previous take</button>
+    <span class="count" id="viewer-count" aria-hidden="true">01 / 10</span>
+    <button type="button" class="btn" id="viewer-next">Next take</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
