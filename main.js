@@ -1037,14 +1037,16 @@ function startViewer(THREE, renderer) {
   document.addEventListener('visibilitychange', syncReel);
 
   /* ---------- travel ---------- */
+  let quickGo = false;                                       // the tour's first move leaves at full speed, no slow wind-up
   function scrollToY(y, done, slow) {
     const dist = Math.abs(y - window.scrollY);
     const dur = typeof slow === 'number' ? slow : slow ? clamp(dist / vh * 1.25, 1.5, 4.5) : clamp(dist / vh * .34, .9, 2.6);
-    const tok = ++jumpTok;
+    const tok = ++jumpTok, fast = quickGo;
+    quickGo = false;
     jumping = true;
     let ended = false;
     const fin = () => { if (ended || tok !== jumpTok) return; ended = true; jumping = false; navIdx = -1; done && done(); };
-    if (lenis) lenis.scrollTo(y, { duration: dur, force: true, easing: x => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2), onComplete: fin });
+    if (lenis) lenis.scrollTo(y, { duration: dur, force: true, easing: fast ? x => 1 - Math.pow(1 - x, 3) : x => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2), onComplete: fin });
     else window.scrollTo({ top: y, behavior: 'smooth' });
     setTimeout(fin, dur * 1000 + 400);
   }
@@ -1171,7 +1173,7 @@ function startViewer(THREE, renderer) {
   }
   function tourNext() {
     if (!tour.on) return;
-    if (inGate()) return scrollToY(Math.ceil(S[0].top), tourWait, GATE_IN + .3);   // the title card is the tour's first shot
+    if (inGate()) return scrollToY(Math.ceil(S[0].top), tourWait, quickGo ? 1.7 : GATE_IN + .3);   // the title card is the tour's first shot
     const s = S[curNear], last = S.length - 1;
     if (s.i === last) return tourStop(true);
     if (curOn === s.i && s.n > 1 && s.k < s.n - 1) return toStep(s.id, s.k + 1, true);
@@ -1189,7 +1191,7 @@ function startViewer(THREE, renderer) {
     liveEl.textContent = 'Tour playing. Scroll or press any key to take over.';
     sheetOpen(false);
     if (curNear === S.length - 1) scrollToY(0, tourWait, true);
-    else tourWait();
+    else { quickGo = true; tourNext(); quickGo = false; }   // the tour moves the instant it is asked: no wait, no slow start
   }
   function tourStop(done) {
     if (!tour.on) return;
