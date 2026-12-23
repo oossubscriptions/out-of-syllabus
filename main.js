@@ -30,9 +30,31 @@ snd.addEventListener('click', () => {
   armReel();
   reel.muted = !reel.muted;
   if (!reel.muted) reel.play().catch(() => {});
+});
+const syncSnd = () => {
   snd.setAttribute('aria-pressed', String(!reel.muted));
   snd.textContent = reel.muted ? 'Sound off' : 'Sound on';
-});
+};
+reel.addEventListener('volumechange', syncSnd);
+
+// full screen: the reel leaves the monitor and takes the whole display, with sound and the browser's own controls
+const reelIsFull = () => (document.fullscreenElement || document.webkitFullscreenElement) === reel || !!reel.webkitDisplayingFullscreen;
+function reelFull() {
+  if (reelIsFull()) return;
+  armReel();
+  reel.muted = false;
+  reel.play().catch(() => {});
+  try {
+    if (reel.requestFullscreen) { const p = reel.requestFullscreen(); if (p && p.catch) p.catch(() => {}); }
+    else if (reel.webkitRequestFullscreen) reel.webkitRequestFullscreen();
+    else if (reel.webkitEnterFullscreen) reel.webkitEnterFullscreen();   // iPhone
+  } catch (e) { /* refused: the reel keeps playing in its frame */ }
+}
+const onReelFull = () => { reel.controls = reelIsFull() || root.classList.contains('flat'); };
+['fullscreenchange', 'webkitfullscreenchange'].forEach(n => document.addEventListener(n, onReelFull));
+['webkitbeginfullscreen', 'webkitendfullscreen'].forEach(n => reel.addEventListener(n, onReelFull));
+$('#full').addEventListener('click', reelFull);
+reel.addEventListener('click', () => { if (root.classList.contains('motion') && !reelIsFull()) reelFull(); });
 
 // in-page links: land on the stop, set the hash, move focus
 function goTo(id) {

@@ -95,13 +95,17 @@ h3{font-size:clamp(1rem,1.3vw,1.22rem);line-height:1.25}
 .panel--hero .lede{margin-top:20px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 
-.feed{margin-top:36px;max-width:720px;border:1px solid var(--line2);background:#000}
+.feed{margin-top:36px;max-width:960px;border:1px solid var(--line2);background:#000}
 .feed figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px 0 10px;border-bottom:1px solid var(--line);font:400 9.5px/1 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 .feed__live{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .feed__live i{width:6px;height:6px;border-radius:50%;background:var(--acc);animation:blink 1.6s steps(2) infinite}
 .feed__live em{font-style:normal}
 .feed__snd{white-space:nowrap;min-height:32px;padding:0 8px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink)}
 .feed__snd:hover{color:var(--acc)}
+.feed__tools{display:inline-flex;align-items:center}
+.feed__full{border-left:1px solid var(--line)}
+.feed video:fullscreen{object-fit:contain;cursor:auto}
+.feed video:-webkit-full-screen{object-fit:contain;cursor:auto}
 .feed video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
 @keyframes blink{50%{opacity:.25}}
 
@@ -324,7 +328,7 @@ html.motion.is-pick .world{cursor:pointer}
 html.motion.is-zoom .world{cursor:zoom-in}
 html.motion.is-drag,html.motion.is-drag .world{cursor:grabbing;-webkit-user-select:none;user-select:none}
 html.motion .panel,html.motion .hud,html.motion .walk,html.motion .sheet,html.motion .inst{cursor:auto}
-html.flat .feed__snd{display:none}
+html.flat .feed__tools{display:none}
 html.motion .stop{max-width:none;margin:0;padding:0;border:0;height:calc(var(--len) * 100svh)}
 html.motion .stage{position:fixed;inset:0;opacity:0;pointer-events:none}
 html.motion.is-live .stage{transition:opacity .4s}
@@ -353,7 +357,9 @@ html.motion .stop--top .stage::before{content:'';position:absolute;inset:0;backg
 html.motion .panel--hero{top:auto;bottom:clamp(84px,13svh,132px);width:min(680px,52vw);max-height:none;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;transform:none}
 html.motion .panel--hero::before,html.motion .panel--hero::after{display:none}
 html.motion .panel--hero .lede{max-width:31em}
-html.motion .feed{position:absolute;right:var(--rail);bottom:clamp(84px,13svh,132px);width:min(320px,23vw);margin:0}
+html.motion .feed{position:absolute;right:var(--rail);bottom:clamp(84px,13svh,132px);width:clamp(320px,min(30vw,58svh),500px);margin:0}
+html.motion .feed video{cursor:zoom-in}
+html.motion .feed__live em{display:none}
 html.motion .hint{display:flex;align-items:center;gap:10px;position:absolute;left:50%;bottom:64px;transform:translateX(-50%);font:400 9.5px/1 var(--f-m);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
 html.motion .hint i{width:1px;height:22px;background:linear-gradient(var(--acc),transparent);animation:drip 1.8s ease-in-out infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:50% 0}50%{transform:scaleY(1);transform-origin:50% 0}51%{transform-origin:50% 100%}100%{transform:scaleY(0);transform-origin:50% 100%}}
@@ -466,7 +472,7 @@ html.motion .end{pointer-events:auto;margin:0;padding:14svh var(--rail) 96px cla
   html.motion .panel--hero .lede{margin-top:12px;font-size:.95rem;line-height:1.45}
   html.motion .cta{margin-top:16px;gap:8px}
   html.motion .cta .btn{flex:1;padding:0 10px}
-  html.motion .feed{left:10px;right:auto;top:106px;bottom:auto;width:158px}
+  html.motion .feed{left:10px;right:auto;top:106px;bottom:auto;width:min(62vw,250px)}
   html.motion .feed figcaption{padding-left:7px;font-size:7.5px;letter-spacing:.06em}
   html.motion .feed__live i,html.motion .feed__live em{display:none}
   html.motion .feed__snd{min-height:26px;padding:0 5px}
@@ -518,7 +524,9 @@ html.motion .end{pointer-events:auto;margin:0;padding:14svh var(--rail) 96px cla
   html.motion .takes .take{grid-template-columns:108px 1fr}
   html.motion .note__q{min-height:36px;padding-top:7px;padding-bottom:7px}
   html.motion .panel--hero .lede{font-size:.9rem}
-  html.motion .feed{width:132px}
+  html.motion .feed{width:min(52vw,200px)}
+  html.motion .feed__live{display:none}
+  html.motion .feed figcaption{justify-content:flex-end}
 }
 @media (max-width:1180px){.inst__facts{display:none}}
 @media (max-width:980px){.hud__logo span{display:none}}
