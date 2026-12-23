@@ -8,6 +8,8 @@
   const app = document.getElementById('app');
   const S = { key: localStorage.getItem(KEY) || '', data: null, sha: '', dirty: false, busy: false, sec: 0, fresh: {}, open: {} };
 
+  const YT = /(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/;
+  const ytOf = u => (String(u || '').match(YT) || [])[1] || '';
   /* ---------- what can be edited, in plain words ---------- */
   const T = (name, label, o = {}) => ({ type: 'text', name, label, ...o });
   const L = (name, label, o = {}) => ({ type: 'long', name, label, ...o });
@@ -27,8 +29,8 @@
       L('aside', 'Note at the bottom')] },
     { key: 'work', n: '03', label: 'Selected takes', help: 'Your work. Visitors fly through these in the order shown here.', fields: [
       T('heading', 'Heading'),
-      LIST('takes', 'Takes', [{ type: 'pick', name: 'shape', label: 'Shape', options: [['wide', 'Wide (16:9)'], ['tall', 'Tall (9:16)']] }, IMG('image', 'Picture', { hint: 'Up to about 1600 px on the long side keeps the page fast.' }), VID('clip', 'Clip (optional)', { optional: true, hint: 'MP4, up to 25 MB. Leave empty to show only the picture.' })],
-        { min: 4, max: 16, one: 'take', title: (d, i) => `Take ${String(i + 1).padStart(2, '0')} · ${d.shape === 'tall' ? 'Tall' : 'Wide'}${d.clip ? ' · with clip' : ''}`, pic: 'image', blank: { shape: 'wide', image: '', clip: '' } }),
+      LIST('takes', 'Takes', [{ type: 'pick', name: 'shape', label: 'Shape', options: [['wide', 'Wide (16:9)'], ['tall', 'Tall (9:16)']] }, T('youtube', 'YouTube link', { hint: 'Paste a YouTube or Shorts link to play that video. No upload needed.', check: v => !v || YT.test(v) || 'That does not look like a YouTube link.' }), IMG('image', 'Picture', { hint: 'With a YouTube link this is optional: leave it empty to use the video\'s own thumbnail.' }), VID('clip', 'Or upload a clip', { optional: true, hint: 'MP4, up to 25 MB. Ignored when there is a YouTube link.' })],
+        { min: 4, max: 16, one: 'take', title: (d, i) => `Take ${String(i + 1).padStart(2, '0')} · ${d.shape === 'tall' ? 'Tall' : 'Wide'}${ytOf(d.youtube) ? ' · YouTube' : d.clip ? ' · with clip' : ''}`, pic: d => d.image || (ytOf(d.youtube) ? `https://i.ytimg.com/vi/${ytOf(d.youtube)}/mqdefault.jpg` : ''), blank: { shape: 'wide', youtube: '', image: '', clip: '' } }),
       T('endButton', 'Button on the end card')] },
     { key: 'numbers', n: '04', label: 'Numbers and brands', help: 'What the monitor says, and the brands you have worked with.', fields: [
       T('heading', 'Heading'),
@@ -58,7 +60,7 @@
     return n;
   };
   const rel = p => String(p || '').replace(/^\/+/, '');
-  const view = p => (p ? (S.fresh[rel(p)] || SITE + rel(p).replace(/-l\.jpg$/, m => (/^media\/[^/]+-l\.jpg$/.test(rel(p)) ? '-s.jpg' : m))) : '');
+  const view = p => (/^https?:/.test(p) ? p : p ? (S.fresh[rel(p)] || SITE + rel(p).replace(/-l\.jpg$/, m => (/^media\/[^/]+-l\.jpg$/.test(rel(p)) ? '-s.jpg' : m))) : '');
   const fileName = p => rel(p).split('/').pop();
   let toastT = 0;
   function toast(msg, bad) { document.querySelector('.toast')?.remove(); const t = h('div', { class: 'toast' + (bad ? ' is-bad' : ''), role: 'status' }, msg); document.body.append(t); clearTimeout(toastT); toastT = setTimeout(() => t.remove(), bad ? 7000 : 3500); }
@@ -106,7 +108,7 @@
       if (f.type !== 'list') continue;
       const a = (S.data[f.at || s.key] || {})[f.name] || [];
       if (a.length < f.min) return `${s.label}: needs at least ${f.min} ${f.one}s.`;
-      for (let i = 0; i < a.length; i++) for (const x of f.fields) if (x.type === 'image' && !a[i][x.name]) return `${s.label}: ${f.one} ${i + 1} needs a picture.`;
+      for (let i = 0; i < a.length; i++) for (const x of f.fields) { const v = a[i][x.name]; if (x.check && x.check(v) !== true && x.check(v)) return `${s.label}: ${f.one} ${i + 1}: ${x.check(v)}`; if (x.type === 'image' && !v && !ytOf(a[i].youtube)) return `${s.label}: ${f.one} ${i + 1} needs a picture or a YouTube link.`; }
     }
     return '';
   }
@@ -116,7 +118,7 @@
   function field(f, obj, redraw) {
     const id = 'f' + (++uid), val = obj[f.name];
     const wrap = (...kids) => h('div', { class: 'field' }, ...kids, f.hint && h('span', { class: 'hint' }, f.hint));
-    if (f.type === 'text') return wrap(h('label', { for: id }, f.label), h('input', { id, type: 'text', value: val ?? '', oninput: e => { obj[f.name] = e.target.value; touch(); e.target.closest('.item')?._retitle?.(); } }));
+    if (f.type === 'text') return wrap(h('label', { for: id }, f.label), h('input', { id, type: 'text', value: val ?? '', oninput: e => { obj[f.name] = e.target.value; touch(); e.target.closest('.item')?._retitle?.(); }, onchange: f.check ? redraw : null }));
     if (f.type === 'long') return wrap(h('label', { for: id }, f.label), (() => { const t = h('textarea', { id, rows: 3, oninput: e => { obj[f.name] = e.target.value; touch(); } }); t.value = val ?? ''; return t; })());
     if (f.type === 'number') return wrap(h('label', { for: id }, f.label), h('input', { id, type: 'number', min: 0, value: val ?? 0, oninput: e => { obj[f.name] = Math.max(0, parseInt(e.target.value, 10) || 0); touch(); e.target.closest('.item')?._retitle?.(); } }));
     if (f.type === 'pick') { const s = h('select', { id, onchange: e => { obj[f.name] = e.target.value; touch(); redraw(); } }, f.options.map(([v, l]) => h('option', { value: v, selected: v === val }, l))); return wrap(h('label', { for: id }, f.label), s); }
@@ -152,7 +154,7 @@
         const it = h('div', { class: 'item' + (open ? ' is-open' : '') },
           h('div', { class: 'item__head', onclick: e => { if (e.target.closest('button')) return; S.open[okey] = open ? -1 : i; redraw(); } },
             h('span', { class: 'item__n' }, String(i + 1).padStart(2, '0')),
-            f.pic && h('span', { class: 'item__pic', style: d[f.pic] ? `background-image:url("${view(d[f.pic])}")` : '' }),
+            f.pic && (pv => h('span', { class: 'item__pic', style: pv ? `background-image:url("${view(pv)}")` : '' }))(typeof f.pic === 'function' ? f.pic(d) : d[f.pic]),
             tEl,
             !fixed && h('button', { type: 'button', class: 'btn btn--sm btn--quiet', 'aria-label': 'Move up', disabled: i === 0, onclick: () => move(i, -1) }, '↑'),
             !fixed && h('button', { type: 'button', class: 'btn btn--sm btn--quiet', 'aria-label': 'Move down', disabled: i === a.length - 1, onclick: () => move(i, 1) }, '↓'),
