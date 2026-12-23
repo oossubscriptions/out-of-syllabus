@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Out of Syllabus Productions</title>
+<script>
+// pages of the old website land on the matching part of the new one
+(function () {
+  var base = location.pathname.indexOf('/out-of-syllabus') === 0 ? '/out-of-syllabus/' : '/';
+  var seg = location.pathname.slice(base.length).split('/')[0].toLowerCase();
+  var to = { work: '#work', services: '#services', about: '#people', contact: '#contact' }[seg] || '';
+  location.replace(base + to);
+})();
+</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#056061;color:#F9F8DA;font:16px/1.5 system-ui,sans-serif}a{color:inherit}</style>
+</head>
+<body><p>This page has moved. <a href="/">Go to Out of Syllabus Productions</a></p></body>
+</html>
