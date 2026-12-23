@@ -35,7 +35,7 @@
     { key: 'numbers', n: '04', label: 'Numbers and brands', help: 'What the monitor says, and the brands you have worked with.', fields: [
       T('heading', 'Heading'),
       LIST('items', 'The three numbers', [{ type: 'number', name: 'value', label: 'Number' }, T('label', 'What it counts')], { min: 3, max: 3, one: 'number', title: d => `${d.value}+ ${d.label}` }),
-      TAGS('brands', 'Brands', { hint: 'Type a brand and press Enter.' })] },
+      LIST('brands', 'Brands, biggest first', [T('name', 'Brand name'), IMG('logo', 'Logo', { optional: true, contain: true, hint: 'PNG with a transparent background. The site shows it in one colour. Without a logo the name is shown as text.' })], { min: 1, max: 24, one: 'brand', title: 'name', pic: 'logo', contain: true, blank: { name: '', logo: '' } })] },
     { key: 'process', n: '05', label: 'Process', help: 'The steps from brief to delivery, shown on the slate.', fields: [
       T('heading', 'Heading'), T('sub', 'Line under the heading'),
       LIST('steps', 'Steps', [T('title', 'Step'), L('text', 'Description')], { min: 3, max: 8, one: 'step', title: 'title', blank: { title: '', text: '' } }),
@@ -77,10 +77,11 @@
   const textb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0)));
   const fileb64 = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(f); });
   async function load() {
-    if (DEMO) { S.data = await (await fetch(SITE + 'content.json', { cache: 'no-store' })).json(); return; }
+    if (DEMO) { S.data = await (await fetch(SITE + 'content.json', { cache: 'no-store' })).json(); tidy(); return; }
     const f = await gh(`/repos/${REPO}/contents/content.json?ref=${BRANCH}`);
-    S.data = JSON.parse(textb64(f.content)); S.sha = f.sha;
+    S.data = JSON.parse(textb64(f.content)); S.sha = f.sha; tidy();
   }
+  const tidy = () => { const n = S.data.numbers; if (n && Array.isArray(n.brands)) n.brands = n.brands.map(b => (typeof b === 'string' ? { name: b, logo: '' } : b)); };
   async function publish() {
     const bad = check(); if (bad) return toast(bad, true);
     S.busy = true; paintState();
@@ -108,7 +109,7 @@
       if (f.type !== 'list') continue;
       const a = (S.data[f.at || s.key] || {})[f.name] || [];
       if (a.length < f.min) return `${s.label}: needs at least ${f.min} ${f.one}s.`;
-      for (let i = 0; i < a.length; i++) for (const x of f.fields) { const v = a[i][x.name]; if (x.check && x.check(v) !== true && x.check(v)) return `${s.label}: ${f.one} ${i + 1}: ${x.check(v)}`; if (x.type === 'image' && !v && !ytOf(a[i].youtube)) return `${s.label}: ${f.one} ${i + 1} needs a picture or a YouTube link.`; }
+      for (let i = 0; i < a.length; i++) for (const x of f.fields) { const v = a[i][x.name]; if (x.check && x.check(v) !== true && x.check(v)) return `${s.label}: ${f.one} ${i + 1}: ${x.check(v)}`; if (x.type === 'image' && !x.optional && !v && !ytOf(a[i].youtube)) return `${s.label}: ${f.one} ${i + 1} needs a picture or a YouTube link.`; }
     }
     return '';
   }
@@ -133,7 +134,7 @@
       const thumb = h('div', { class: 'media__thumb' + (tall ? ' is-tall' : '') });
       if (!val) thumb.textContent = isV ? 'No clip' : 'No picture';
       else if (isV) thumb.append(h('video', { src: view(val) + '#t=0.5', muted: true, playsinline: true, preload: 'metadata', onmouseenter: e => e.target.play().catch(() => {}), onmouseleave: e => e.target.pause() }));
-      else thumb.style.backgroundImage = `url("${view(val)}")`;
+      else { thumb.style.backgroundImage = `url("${view(val)}")`; if (f.contain) thumb.style.backgroundSize = '80% auto'; }
       const input = h('input', { type: 'file', accept: isV ? 'video/mp4' : 'image/jpeg,image/png,image/webp', hidden: true, onchange: async e => {
         const file = e.target.files[0]; if (!file) return;
         btn.disabled = true; btn.textContent = 'Uploading…';
@@ -154,7 +155,7 @@
         const it = h('div', { class: 'item' + (open ? ' is-open' : '') },
           h('div', { class: 'item__head', onclick: e => { if (e.target.closest('button')) return; S.open[okey] = open ? -1 : i; redraw(); } },
             h('span', { class: 'item__n' }, String(i + 1).padStart(2, '0')),
-            f.pic && (pv => h('span', { class: 'item__pic', style: pv ? `background-image:url("${view(pv)}")` : '' }))(typeof f.pic === 'function' ? f.pic(d) : d[f.pic]),
+            f.pic && (pv => h('span', { class: 'item__pic', style: pv ? `background-image:url("${view(pv)}")${f.contain ? ';background-size:84% auto' : ''}` : '' }))(typeof f.pic === 'function' ? f.pic(d) : d[f.pic]),
             tEl,
             !fixed && h('button', { type: 'button', class: 'btn btn--sm btn--quiet', 'aria-label': 'Move up', disabled: i === 0, onclick: () => move(i, -1) }, '↑'),
             !fixed && h('button', { type: 'button', class: 'btn btn--sm btn--quiet', 'aria-label': 'Move down', disabled: i === a.length - 1, onclick: () => move(i, 1) }, '↓'),
