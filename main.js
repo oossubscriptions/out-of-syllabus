@@ -227,8 +227,10 @@ function mark(el, bad) {
   else { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }
 }
 form.addEventListener('input', e => { if (e.target.matches('[aria-invalid]')) mark(e.target, false); });
-form.addEventListener('submit', e => {
+let sending = false;
+form.addEventListener('submit', async e => {
   e.preventDefault();
+  if (sending) return;
   const data = new FormData(form);
   const v = k => String(data.get(k) || '').trim();
   const nameEl = $('#f-name'), mailEl = $('#f-email');
@@ -253,8 +255,25 @@ form.addEventListener('submit', e => {
     v('message') && `\n${v('message')}`,
   ].filter(Boolean);
   const subject = `New brief: ${v('type').toLowerCase()} for ${v('company') || v('name')}`;
+  if (v('website')) { say('Brief sent. We will reply within a working day.', 'is-ok'); return; }   // a filled trap field means a bot
+  const btn = $('button[type=submit]', form), label = btn.textContent;
+  sending = true; btn.disabled = true; btn.textContent = 'Sending…';
+  let sent = false;
+  try {
+    // the brief goes to the studio's inbox through FormSubmit; the address has to be confirmed there once
+    const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(MAIL), {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ _subject: subject, _template: 'table', _captcha: 'false', _replyto: v('email'),
+        Name: v('name'), Company: v('company') || '-', 'Looking for': v('type'), 'Needed by': v('when') || '-', Budget: v('budget') || '-', Email: v('email'), Message: v('message') || '-' }),
+    });
+    const j = await r.json().catch(() => ({}));
+    sent = r.ok && String(j.success) === 'true';
+  } catch (err) { sent = false; }
+  sending = false; btn.disabled = false; btn.textContent = label;
+  if (sent) { form.reset(); say('Brief sent. We will reply within a working day.', 'is-ok'); return; }
+  // the service did not take it: fall back to the visitor's own email app so the brief is not lost
   location.href = `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-  say("Your email app should have opened with the brief filled in. If it didn't, write to " + MAIL + ".", 'is-ok');
+  say("We couldn't send it from here, so your email app should have opened with the brief filled in. If it didn't, write to " + MAIL + ".", 'is-err');
 });
 $('#f-msg').setAttribute('data-lenis-prevent', '');
 
