@@ -62,7 +62,14 @@ function apply(c) {
   $$('#numbers .meters li').forEach((li, i) => { const d = (nm.items || [])[i]; if (!d) return;
     const b = $('b', li); b.dataset.countTo = d.value; b.textContent = num(d.value); set('span', d.label, li); });
   if (Array.isArray(nm.brands) && nm.brands.length) {
-    $('#numbers .signals').replaceChildren(...nm.brands.filter(Boolean).map(x => el('li', '', x)));
+    $('#numbers .signals').replaceChildren(...nm.brands.filter(Boolean).map(x => {
+      const b = typeof x === 'string' ? { name: x } : x, logo = path(b.logo);
+      if (!logo) return el('li', '', b.name || '');
+      const li = el('li', 'sig'), i = el('span', 'sig__logo');
+      i.setAttribute('role', 'img'); i.setAttribute('aria-label', b.name || 'Brand'); i.title = b.name || '';
+      i.style.setProperty('--logo', `url("${logo.replace(/"/g, '%22')}")`);
+      li.append(i); return li; }));
+    $('#numbers .signals').classList.toggle('signals--logos', nm.brands.some(x => x && x.logo));
     const first = (nm.items || [])[0];
     set('#numbers .eyebrow--sm', `Signal list · ${nm.brands.length}${first ? ` of the ${num(first.value)}+ brands` : ' brands'}`);
   }

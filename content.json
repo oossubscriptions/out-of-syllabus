@@ -187,22 +187,70 @@
       }
     ],
     "brands": [
-      "Samsung",
-      "Duolingo",
-      "Airtel",
-      "Fastrack",
-      "Ather",
-      "CRED",
-      "Vi-John",
-      "ASUS",
-      "Man Matters",
-      "Prime Video",
-      "SAP",
-      "Flatheads",
-      "Embassy",
-      "DaMENSCH",
-      "Yulu",
-      "WeWork"
+      {
+        "name": "Samsung",
+        "logo": "/media/brands/samsung.png"
+      },
+      {
+        "name": "Prime Video",
+        "logo": "/media/brands/prime-video.png"
+      },
+      {
+        "name": "SAP",
+        "logo": "/media/brands/sap.png"
+      },
+      {
+        "name": "Airtel",
+        "logo": "/media/brands/airtel.png"
+      },
+      {
+        "name": "ASUS",
+        "logo": "/media/brands/asus.png"
+      },
+      {
+        "name": "Duolingo",
+        "logo": "/media/brands/duolingo.png"
+      },
+      {
+        "name": "CRED",
+        "logo": "/media/brands/cred.png"
+      },
+      {
+        "name": "WeWork",
+        "logo": "/media/brands/wework.png"
+      },
+      {
+        "name": "Fastrack",
+        "logo": "/media/brands/fastrack.png"
+      },
+      {
+        "name": "Ather",
+        "logo": "/media/brands/ather.png"
+      },
+      {
+        "name": "Embassy",
+        "logo": "/media/brands/embassy.png"
+      },
+      {
+        "name": "Yulu",
+        "logo": "/media/brands/yulu.png"
+      },
+      {
+        "name": "Man Matters",
+        "logo": "/media/brands/man-matters.png"
+      },
+      {
+        "name": "Vi-John",
+        "logo": "/media/brands/vi-john.png"
+      },
+      {
+        "name": "DaMENSCH",
+        "logo": "/media/brands/damensch.png"
+      },
+      {
+        "name": "Flatheads",
+        "logo": "/media/brands/flatheads.png"
+      }
     ]
   },
   "process": {

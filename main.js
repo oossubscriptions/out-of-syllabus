@@ -5,7 +5,7 @@
    Without WebGL, GSAP or motion, the page stays a plain document.
    ========================================================= */
 
-import { loadContent, sized } from './content.js?v=9';
+import { loadContent, sized } from './content.js?v=11';
 const CONTENT = await loadContent();                         // the editable wording and media go on the page before anything reads it
 
 const root = document.documentElement;
@@ -1614,7 +1614,7 @@ function startViewer(THREE, renderer) {
           lPath.setAttribute('d', `M${px.toFixed(1)} ${py.toFixed(1)}L${ex.toFixed(1)} ${ey.toFixed(1)}L${(sp.x - dx / dl * cut).toFixed(1)} ${(sp.y - dy / dl * cut).toFixed(1)}`);
           lMark.setAttribute('transform', `translate(${sp.x.toFixed(1)} ${sp.y.toFixed(1)})`);
           if (frameN % 12 === 0) {
-            lText.textContent = on === 0 ? '' : `X ${anchor.x.toFixed(2)}  Y ${anchor.y.toFixed(2)}  Z ${anchor.z.toFixed(2)}`;
+            lText.textContent = '';   // the coordinate label on the anchor was removed at the team's request
             const flip = sp.x > W - 250;
             lText.setAttribute('x', flip ? -16 : 16);
             lText.setAttribute('text-anchor', flip ? 'end' : 'start');
