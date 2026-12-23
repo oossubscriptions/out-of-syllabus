@@ -43,8 +43,8 @@ function apply(c) {
     ol.replaceChildren(...takes.map((k, i) => {
       const tall = k.shape === 'tall', li = el('li', 'step take'), img = new Image();
       li.dataset.label = `Take ${pad2(i + 1)}`; if (tall) li.setAttribute('data-v', '');
-      li.dataset.media = path(k.image); li.dataset.clip = k.yt ? '' : path(k.clip); if (k.yt) li.dataset.yt = k.yt;
-      img.src = sized(path(k.image), 's'); img.alt = `Still from an Out of Syllabus production, take ${pad2(i + 1)}`;
+      li.dataset.media = path(k.image); li.dataset.clip = k.yt ? '' : path(k.clip); if (k.yt) li.dataset.yt = k.yt; if (k.title) li.dataset.title = k.title;
+      img.src = sized(path(k.image), 's'); img.alt = k.title ? `${k.title}, take ${pad2(i + 1)}` : `Still from an Out of Syllabus production, take ${pad2(i + 1)}`;
       img.width = tall ? 270 : 480; img.height = tall ? 480 : 270; img.loading = 'lazy'; img.decoding = 'async';
       const pn = el('p', 'take__n', 'Take '); pn.append(el('b', '', pad2(i + 1)));
       li.append(img, pn, el('p', 'take__f', tall ? '9:16 · Vertical' : '16:9 · Landscape'));

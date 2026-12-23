@@ -5,7 +5,7 @@
    Without WebGL, GSAP or motion, the page stays a plain document.
    ========================================================= */
 
-import { loadContent, sized } from './content.js?v=8';
+import { loadContent, sized } from './content.js?v=9';
 const CONTENT = await loadContent();                         // the editable wording and media go on the page before anything reads it
 
 const root = document.documentElement;
@@ -133,7 +133,7 @@ const TAKES = $$('.take').map((el, i) => {
   btn.appendChild(img);
   btn.insertAdjacentHTML('beforeend', `<span class="take__badge" aria-hidden="true">${plays ? ICON.play + 'Play take' : ICON.open + 'View large'}</span>`);
   btn.addEventListener('click', () => openTake(i));
-  return { el, btn, img, media, clip, yt, tall: el.hasAttribute('data-v'), fmt: $('.take__f', el).textContent.trim() };
+  return { el, btn, img, media, clip, yt, title: (el.dataset.title || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), tall: el.hasAttribute('data-v'), fmt: $('.take__f', el).textContent.trim() };
 });
 const vw = { el: $('#viewer'), stage: $('#viewer-stage'), title: $('#viewer-title'), count: $('#viewer-count'), k: -1 };
 const behind = ['.skip', '#hud', '#rail', '#inst', '#main'].map(q => $(q));
@@ -147,7 +147,7 @@ function showLarge(k) {
   k = (k + n) % n;
   vw.k = k;
   const tk = TAKES[k], side = innerWidth < 760 ? 900 : 1600;
-  vw.title.innerHTML = `Take <b>${pad2(k + 1)}</b><span>${tk.fmt} · ${tk.yt ? 'YouTube' : tk.clip ? 'Clip' : 'Still'}</span>`;
+  vw.title.innerHTML = `Take <b>${pad2(k + 1)}</b><span>${tk.title || tk.fmt} · ${tk.yt ? 'YouTube' : tk.clip ? 'Clip' : 'Still'}</span>`;
   vw.count.textContent = `${pad2(k + 1)} / ${pad2(n)}`;
   dropClip();
   const still = sized(tk.media, 'l');

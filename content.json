@@ -57,52 +57,114 @@
     "takes": [
       {
         "shape": "wide",
-        "image": "/media/dd482e_00cfd093b1aa4048b240c1b1c8132e65-l.jpg",
+        "title": "Fastrack Perfumes x DIVINE · Launch film",
+        "youtube": "https://youtu.be/3s-OhC67W_A",
+        "image": "",
         "clip": ""
       },
       {
         "shape": "tall",
-        "image": "/media/b97e65_eade8ef9e9c447c69e619368380a6d21-l.jpg",
-        "clip": "/media/b97e65_eade8ef9e9c447c69e619368380a6d21-480.mp4"
-      },
-      {
-        "shape": "wide",
-        "image": "/media/dd482e_3fbd937fd54d4f3cac0dfd4947cfffe8-l.jpg",
+        "title": "CRED · The gears of time",
+        "youtube": "https://youtube.com/shorts/Hvd5We3Z6RU",
+        "image": "https://i.ytimg.com/vi/Hvd5We3Z6RU/oar2.jpg",
         "clip": ""
       },
       {
         "shape": "wide",
-        "image": "/media/dd482e_01d85573824f4d4798eec4b4af8d205f-l.jpg",
-        "clip": ""
-      },
-      {
-        "shape": "tall",
-        "image": "/media/b97e65_0bf7b566011446e99748f3874e5c2127-l.jpg",
-        "clip": "/media/b97e65_0bf7b566011446e99748f3874e5c2127-480.mp4"
-      },
-      {
-        "shape": "tall",
-        "image": "/media/b97e65_cbeec852211243639442432543057204-l.jpg",
-        "clip": "/media/b97e65_cbeec852211243639442432543057204-480.mp4"
-      },
-      {
-        "shape": "wide",
-        "image": "/media/b97e65_0a31b1a7187e4552b6e827f490dcf483-l.jpg",
+        "title": "Sunrisers Hyderabad · Jersey reveal film",
+        "youtube": "https://youtu.be/OVaG3ziggJw",
+        "image": "",
         "clip": ""
       },
       {
         "shape": "wide",
-        "image": "/media/dd482e_e288cd108c614aaebb4884ccf435f11e-l.jpg",
+        "title": "Game. Set. Rush.",
+        "youtube": "https://youtu.be/lZW3Qd4kZXc",
+        "image": "",
         "clip": ""
       },
       {
         "shape": "tall",
-        "image": "/media/b97e65_ed986814c389450aac65225135d9641d-l.jpg",
-        "clip": "/media/b97e65_ed986814c389450aac65225135d9641d-480.mp4"
+        "title": "BlackBx · Brand film",
+        "youtube": "https://youtube.com/shorts/vfXUPoCbypQ",
+        "image": "https://i.ytimg.com/vi/vfXUPoCbypQ/oar2.jpg",
+        "clip": ""
       },
       {
         "shape": "wide",
-        "image": "/media/b97e65_a077a309cf784277b40124fb05a4f0e6-l.jpg",
+        "title": "Adhira & Appa Coffee · Shruti Haasan & Murali Sharma",
+        "youtube": "https://youtu.be/-JF3tslW-Vg",
+        "image": "",
+        "clip": ""
+      },
+      {
+        "shape": "wide",
+        "title": "Limca Sportz x East Bengal Football Club · Ad film",
+        "youtube": "https://youtu.be/4XPrNCPeTLM",
+        "image": "",
+        "clip": ""
+      },
+      {
+        "shape": "tall",
+        "title": "Flatheads · Death by Comfort",
+        "youtube": "https://youtube.com/shorts/blZWzIGXkms",
+        "image": "https://i.ytimg.com/vi/blZWzIGXkms/oar2.jpg",
+        "clip": ""
+      },
+      {
+        "shape": "wide",
+        "title": "WeWork · All Access Plus",
+        "youtube": "https://youtu.be/mWu9TiVOst8",
+        "image": "",
+        "clip": ""
+      },
+      {
+        "shape": "wide",
+        "title": "Pokémon GO India · The Man Who Catches Everything",
+        "youtube": "https://youtu.be/DHM5Cl72lLs",
+        "image": "",
+        "clip": ""
+      },
+      {
+        "shape": "tall",
+        "title": "Nava · Brand film",
+        "youtube": "https://youtube.com/shorts/Ud5QByWWYmA",
+        "image": "https://i.ytimg.com/vi/Ud5QByWWYmA/oar2.jpg",
+        "clip": ""
+      },
+      {
+        "shape": "wide",
+        "title": "Sorry Milind, we just exposed your secret",
+        "youtube": "https://youtu.be/UxUWJCB9K5I",
+        "image": "",
+        "clip": ""
+      },
+      {
+        "shape": "wide",
+        "title": "Heroes don't hide, they shine",
+        "youtube": "https://youtu.be/50OhkBxgS4w",
+        "image": "",
+        "clip": ""
+      },
+      {
+        "shape": "wide",
+        "title": "Prime Video · The Peripheral",
+        "youtube": "https://youtu.be/C2GhX1Xjc-c",
+        "image": "",
+        "clip": ""
+      },
+      {
+        "shape": "wide",
+        "title": "Khmer Kitchen · Launch video",
+        "youtube": "https://youtu.be/095qSDK5C8c",
+        "image": "",
+        "clip": ""
+      },
+      {
+        "shape": "wide",
+        "title": "Yulu DEX · Delivery ka #1 partner",
+        "youtube": "https://youtu.be/UE81d28_ZH4",
+        "image": "",
         "clip": ""
       }
     ],
