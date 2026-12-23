@@ -9,6 +9,8 @@ const word = n => WORDS[n] || String(n);
 const num = n => Number(n).toLocaleString('en-IN').replace(/,/g, ',');
 const path = p => String(p || '').replace(/^\/+/, '');                       // uploads are stored beside the page
 // the first media set comes in three sizes (-s, -m, -l); anything uploaded later is one file used everywhere
+// a YouTube link in any of its usual shapes gives the video's id
+export const ytId = u => { const m = String(u || '').match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/); return m ? m[1] : ''; };
 export const sized = (p, v) => (/^media\/[^/]+-[sml]\.jpg$/.test(p) ? p.replace(/-[sml]\.jpg$/, `-${v}.jpg`) : p);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const set = (q, text, c) => { const n = $(q, c); if (n && text != null && text !== '') n.textContent = text; };
@@ -33,7 +35,7 @@ function apply(c) {
     set('.step__tag', d.tag, li); set('h3', d.title, li); set('div > p:not(.step__tag)', d.text, li); chips($('.chips', li), d.chips);
     if (d.image) $('img', li).src = path(d.image); });
 
-  const wk = c.work || {}, takes = (wk.takes || []).filter(k => k && k.image).slice(0, 16);
+  const wk = c.work || {}, takes = (wk.takes || []).map(k => { const yt = ytId(k && k.youtube); return k && { ...k, yt, image: k.image || (yt ? `https://i.ytimg.com/vi/${yt}/maxresdefault.jpg` : '') }; }).filter(k => k && k.image).slice(0, 16);
   set('#h-work', wk.heading);
   const total = ((c.numbers || {}).items || [])[2], tot = total ? num(total.value) + '+' : '';
   if (takes.length >= 2) {
@@ -41,7 +43,7 @@ function apply(c) {
     ol.replaceChildren(...takes.map((k, i) => {
       const tall = k.shape === 'tall', li = el('li', 'step take'), img = new Image();
       li.dataset.label = `Take ${pad2(i + 1)}`; if (tall) li.setAttribute('data-v', '');
-      li.dataset.media = path(k.image); li.dataset.clip = path(k.clip);
+      li.dataset.media = path(k.image); li.dataset.clip = k.yt ? '' : path(k.clip); if (k.yt) li.dataset.yt = k.yt;
       img.src = sized(path(k.image), 's'); img.alt = `Still from an Out of Syllabus production, take ${pad2(i + 1)}`;
       img.width = tall ? 270 : 480; img.height = tall ? 480 : 270; img.loading = 'lazy'; img.decoding = 'async';
       const pn = el('p', 'take__n', 'Take '); pn.append(el('b', '', pad2(i + 1)));
