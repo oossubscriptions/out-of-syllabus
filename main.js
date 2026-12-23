@@ -642,7 +642,8 @@ function startViewer(THREE, renderer) {
   flyGeo.setAttribute('position', new THREE.BufferAttribute(flyPos, 3));
   const flyMat = new THREE.LineBasicMaterial({ color: 0xf9f8da, transparent: true, opacity: 0, depthTest: false });
   const flyLines = new THREE.LineSegments(flyGeo, flyMat);
-  flyLines.frustumCulled = false; flyLines.renderOrder = 4; flyLines.visible = false;
+  flyLines.frustumCulled = false; flyLines.renderOrder = 2;   // under the take screens (3), so a take in front covers the markers behind it
+   flyLines.visible = false;
   scene.add(flyLines);
 
   // words made of points: the title you fly through, and the cut at the far end
