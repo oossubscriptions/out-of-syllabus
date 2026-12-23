@@ -5,6 +5,9 @@
    Without WebGL, GSAP or motion, the page stays a plain document.
    ========================================================= */
 
+import { loadContent, sized } from './content.js?v=7';
+const CONTENT = await loadContent();                         // the editable wording and media go on the page before anything reads it
+
 const root = document.documentElement;
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -21,8 +24,9 @@ let viewer = null;
 /* ---------------------------------------------------------
    Content behaviour that works with or without the viewer
    --------------------------------------------------------- */
+const MAIL = (CONTENT && CONTENT.contact && CONTENT.contact.email) || 'business@outofsyllabusproductions.com';
 const reel = $('#reel');
-const reelSrc = () => `https://video.wixstatic.com/video/${reel.dataset.showreel}/${innerWidth < 760 ? '480p' : '720p'}/mp4/file.mp4`;
+const reelSrc = () => (innerWidth < 760 ? reel.dataset.src.replace(/^(media\/[^/]+)-720\.mp4$/, '$1-480.mp4') : reel.dataset.src);   // the first reel has a lighter phone copy
 const armReel = () => { if (!reel.getAttribute('src')) reel.src = reelSrc(); };
 
 const snd = $('#snd');
@@ -119,7 +123,7 @@ const ICON = {
 };
 const TAKES = $$('.take').map((el, i) => {
   const media = el.dataset.media;
-  const clip = /f003\.jpg$/.test(media) ? media.replace(/f003\.jpg$/, '') : '';   // a Wix poster frame carries its clip's id
+  const clip = el.dataset.clip || '';
   const img = $('img', el);
   const btn = document.createElement('button');
   btn.type = 'button';
@@ -146,7 +150,7 @@ function showLarge(k) {
   vw.title.innerHTML = `Take <b>${pad2(k + 1)}</b><span>${tk.fmt} · ${tk.clip ? 'Clip' : 'Still'}</span>`;
   vw.count.textContent = `${pad2(k + 1)} / ${pad2(n)}`;
   dropClip();
-  const still = `https://static.wixstatic.com/media/${tk.media}/v1/fit/w_${side},h_${side},q_85/a.jpg`;
+  const still = sized(tk.media, 'l');
   vw.stage.insertAdjacentHTML('beforeend', '<p class="viewer__wait" aria-hidden="true">Loading take</p>');
   let node;
   if (tk.clip) {
@@ -155,7 +159,7 @@ function showLarge(k) {
     node.setAttribute('playsinline', '');
     node.setAttribute('aria-label', `Take ${pad2(k + 1)}, clip`);
     node.poster = still;
-    node.src = `https://video.wixstatic.com/video/${tk.clip}/480p/mp4/file.mp4`;
+    node.src = tk.clip;
     node.play().catch(() => {});
   } else {
     node = new Image();
@@ -241,8 +245,8 @@ form.addEventListener('submit', e => {
     v('message') && `\n${v('message')}`,
   ].filter(Boolean);
   const subject = `New brief: ${v('type').toLowerCase()} for ${v('company') || v('name')}`;
-  location.href = `mailto:business@outofsyllabusproductions.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-  say("Your email app should have opened with the brief filled in. If it didn't, write to business@outofsyllabusproductions.com.", 'is-ok');
+  location.href = `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+  say("Your email app should have opened with the brief filled in. If it didn't, write to " + MAIL + ".", 'is-ok');
 });
 $('#f-msg').setAttribute('data-lenis-prevent', '');
 
@@ -974,7 +978,7 @@ function startViewer(THREE, renderer) {
     if (!takeTex.has(i)) {
       const k = takes[i], big = !phone;
       const size = k.v ? (big ? 'w_540,h_960' : 'w_360,h_640') : (big ? 'w_960,h_540' : 'w_640,h_360');
-      takeTex.set(i, new Promise(res => loader.load(`https://static.wixstatic.com/media/${k.id}/v1/fill/${size},al_c,q_80/a.jpg`, tex => res(tune(tex)), undefined, () => res(null))));
+      takeTex.set(i, new Promise(res => loader.load(sized(k.id, 'm'), tex => res(tune(tex)), undefined, () => res(null))));
     }
     return takeTex.get(i);
   }
@@ -1392,7 +1396,7 @@ function startViewer(THREE, renderer) {
   resize();
   if (S[0].top > 8 && window.scrollY < S[0].top * .1) root.dataset.gate = 'title';   // the title card's state is set before the first frame, in case frames are slow to come
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); layName(); });
-  window.addEventListener('load', measure);
+  if (document.readyState === 'complete') measure(); else window.addEventListener('load', measure);
 
   /* ---------- every frame ---------- */
   function frameTick(time, deltaMs) {

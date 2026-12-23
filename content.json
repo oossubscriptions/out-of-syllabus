@@ -1,0 +1,256 @@
+{
+  "title": {
+    "kicker": "Video production house · Bengaluru",
+    "line": "Every point in this name is a point of one of our sets. Scroll, and it goes back where it belongs."
+  },
+  "hero": {
+    "eyebrow": "Out of Syllabus Productions · Bengaluru",
+    "heading": "Step inside\nthe shoot.",
+    "lede": "Video ads, brand films and digital content, made out of syllabus. This is one of our sets, scanned point for point. Walk it before you book it."
+  },
+  "showreel": {
+    "video": "/media/b97e65_7ebdad2bb691494b95f36db75bb30f95-720.mp4",
+    "poster": "/media/b97e65_7ebdad2bb691494b95f36db75bb30f95-m.jpg"
+  },
+  "services": {
+    "heading": "Three lights. Three things we make.",
+    "sub": "Every lamp on this set is a service. Scroll to switch them on.",
+    "items": [
+      {
+        "tag": "L1 · Key light",
+        "title": "Video ads",
+        "text": "Ads built for the feed and the big screen, from one hero film to the cut-downs that follow it.",
+        "chips": [
+          "Feed",
+          "Big screen",
+          "Cut-downs"
+        ],
+        "image": "/media/b97e65_ed986814c389450aac65225135d9641d-s.jpg"
+      },
+      {
+        "tag": "L2 · Fill light",
+        "title": "Brand films",
+        "text": "Narrative, conceptual or stop motion. Whatever shape the story needs, with production value to match.",
+        "chips": [
+          "Narrative",
+          "Conceptual",
+          "Stop motion"
+        ],
+        "image": "/media/b97e65_fb0ebda9eaa34cf49c081359d3c8d886-s.jpg"
+      },
+      {
+        "tag": "L3 · Back light",
+        "title": "Digital content",
+        "text": "Social-first series and reels that feel like entertainment first and marketing second.",
+        "chips": [
+          "Series",
+          "Reels",
+          "Social-first"
+        ],
+        "image": "/media/dd482e_674d8ec1df12433f9c475c54150ce64d-s.jpg"
+      }
+    ],
+    "aside": "Off the lighting plan: if it's a voiceover you need, or consultancy for your in-house video team, we handle that too."
+  },
+  "work": {
+    "heading": "Selected takes",
+    "takes": [
+      {
+        "shape": "wide",
+        "image": "/media/dd482e_00cfd093b1aa4048b240c1b1c8132e65-l.jpg",
+        "clip": ""
+      },
+      {
+        "shape": "tall",
+        "image": "/media/b97e65_eade8ef9e9c447c69e619368380a6d21-l.jpg",
+        "clip": "/media/b97e65_eade8ef9e9c447c69e619368380a6d21-480.mp4"
+      },
+      {
+        "shape": "wide",
+        "image": "/media/dd482e_3fbd937fd54d4f3cac0dfd4947cfffe8-l.jpg",
+        "clip": ""
+      },
+      {
+        "shape": "wide",
+        "image": "/media/dd482e_01d85573824f4d4798eec4b4af8d205f-l.jpg",
+        "clip": ""
+      },
+      {
+        "shape": "tall",
+        "image": "/media/b97e65_0bf7b566011446e99748f3874e5c2127-l.jpg",
+        "clip": "/media/b97e65_0bf7b566011446e99748f3874e5c2127-480.mp4"
+      },
+      {
+        "shape": "tall",
+        "image": "/media/b97e65_cbeec852211243639442432543057204-l.jpg",
+        "clip": "/media/b97e65_cbeec852211243639442432543057204-480.mp4"
+      },
+      {
+        "shape": "wide",
+        "image": "/media/b97e65_0a31b1a7187e4552b6e827f490dcf483-l.jpg",
+        "clip": ""
+      },
+      {
+        "shape": "wide",
+        "image": "/media/dd482e_e288cd108c614aaebb4884ccf435f11e-l.jpg",
+        "clip": ""
+      },
+      {
+        "shape": "tall",
+        "image": "/media/b97e65_ed986814c389450aac65225135d9641d-l.jpg",
+        "clip": "/media/b97e65_ed986814c389450aac65225135d9641d-480.mp4"
+      },
+      {
+        "shape": "wide",
+        "image": "/media/b97e65_a077a309cf784277b40124fb05a4f0e6-l.jpg",
+        "clip": ""
+      }
+    ],
+    "endButton": "Book the next take"
+  },
+  "numbers": {
+    "heading": "What the monitor says.",
+    "items": [
+      {
+        "value": 50,
+        "label": "brands partnered with"
+      },
+      {
+        "value": 140,
+        "label": "briefs executed"
+      },
+      {
+        "value": 1150,
+        "label": "creative assets delivered"
+      }
+    ],
+    "brands": [
+      "Samsung",
+      "Duolingo",
+      "Airtel",
+      "Fastrack",
+      "Ather",
+      "CRED",
+      "Vi-John",
+      "ASUS",
+      "Man Matters",
+      "Prime Video",
+      "SAP",
+      "Flatheads",
+      "Embassy",
+      "DaMENSCH",
+      "Yulu",
+      "WeWork"
+    ]
+  },
+  "process": {
+    "heading": "Six takes from brief to delivery.",
+    "sub": "Each scroll claps the sticks on the next one.",
+    "steps": [
+      {
+        "title": "The brief",
+        "text": "We start with a clear conversation, both ways, about what you need and on what terms."
+      },
+      {
+        "title": "Concept note",
+        "text": "You get a written brief and concept note. Once the project and advance are confirmed, we go."
+      },
+      {
+        "title": "Boards",
+        "text": "Storyboards and mood boards are shared before a camera comes out, so nothing is a surprise."
+      },
+      {
+        "title": "Production",
+        "text": "We shoot and edit to the timeline we promised you."
+      },
+      {
+        "title": "First cut + 3 revisions",
+        "text": "You see a first draft of the edit, with three rounds of revisions included."
+      },
+      {
+        "title": "Delivery",
+        "text": "Final films delivered. Payment is 50% in advance and the rest on delivery."
+      }
+    ],
+    "aside": "We work with clients, not for them. You keep the front seat."
+  },
+  "people": {
+    "heading": "Two chairs. The names are on the back.",
+    "founders": [
+      {
+        "role": "Co-founder",
+        "name": "Naveen Cano",
+        "text": "The creative guy, who turns raw footage into cinematic gold and always has a story ready.",
+        "chips": [
+          "Storytelling sorcery",
+          "Idea junkie",
+          "Cultural connoisseur"
+        ]
+      },
+      {
+        "role": "Co-founder and director",
+        "name": "Abhishek Jayakrishnan",
+        "text": "Blends creativity with business and makes the impossible look easy.",
+        "chips": [
+          "Problem-solving ninja",
+          "Adaptability guru",
+          "Collaboration alchemy"
+        ]
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Their understanding of the brief was bang on and with their creative process they took our narrative of #Homemakers to next level with quality production.",
+        "name": "Vijaya Singh",
+        "role": "DGM, Marketing & Communications, Embassy Group"
+      },
+      {
+        "text": "The team at Out Of Syllabus take their company name very seriously. When it comes to creating modern content that's relevant on today's social platforms, the boys and girls of OOS are always the best.",
+        "name": "Shivakant Menon",
+        "role": "Creative Director, Decision Pinnacle"
+      },
+      {
+        "text": "The synergy of the people behind OOS made working on this project a fairly easy one, ensuring eye to detail and a delivery that we hoped for.",
+        "name": "Mohammad AK Rao",
+        "role": "Head, Brand & Marketing, Global Events, SAP Labs India"
+      }
+    ]
+  },
+  "faq": {
+    "heading": "Six things people ask before stepping on set.",
+    "items": [
+      {
+        "q": "What kind of videos do you specialise in?",
+        "a": "We're a creative production house with an out-of-textbook approach. Stop motion, narrative or a conceptual film: whatever you're looking for, we've got you."
+      },
+      {
+        "q": "How much creative control do I have?",
+        "a": "We work with our clients, not for them, so you have the front seat on decisions. Our team will always share inputs to make sure your idea becomes a visual treat."
+      },
+      {
+        "q": "What extra services can you help with?",
+        "a": "If it's a voiceover you need, or consultancy for your own video team, we'll handle it."
+      },
+      {
+        "q": "What is the turnaround time?",
+        "a": "Every video has different variables, so we agree the timeline once the idea is solid. If you need something on priority, we'll work around it."
+      },
+      {
+        "q": "What industries have you made videos for?",
+        "a": "Almost every one, from the corporate space to food and beverage, and we're always ready to go beyond them."
+      },
+      {
+        "q": "What are your payment terms?",
+        "a": "Once the costing is confirmed, we take a 50% advance before the project starts and the remainder when the final project is delivered."
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Book this set.",
+    "phone": "+91 97412 20994",
+    "email": "business@outofsyllabusproductions.com",
+    "instagram": "https://www.instagram.com/outofsyllabus.productions/",
+    "linkedin": "https://www.linkedin.com/company/outofsyllabusproductions/",
+    "youtube": "https://www.youtube.com/@outofsyllabusproductions"
+  }
+}
