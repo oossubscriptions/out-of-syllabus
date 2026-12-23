@@ -1,0 +1,203 @@
+# Admin for the Out of Syllabus Productions site.
+# Everything edited here is saved to content.json; uploads go to media/uploads.
+backend:
+  name: github
+  repo: oossubscriptions/out-of-syllabus
+  branch: main
+  commit_messages:
+    create: "Admin: add {{slug}}"
+    update: "Admin: update site content"
+    uploadMedia: "Admin: upload {{path}}"
+    deleteMedia: "Admin: remove {{path}}"
+
+site_url: https://oossubscriptions.github.io/out-of-syllabus/
+display_url: https://oossubscriptions.github.io/out-of-syllabus/
+media_folder: media/uploads
+public_folder: /media/uploads
+media_libraries:
+  default:
+    config:
+      max_file_size: 26214400   # 25 MB per file
+
+collections:
+  - name: site
+    label: Website
+    icon: movie
+    files:
+      - name: content
+        label: Site content
+        file: content.json
+        fields:
+          - label: Title card
+            name: title
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small line above the name, name: kicker, widget: string }
+              - { label: Line under the name, name: line, widget: text }
+
+          - label: "01 · Set overview (hero)"
+            name: hero
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small line, name: eyebrow, widget: string }
+              - { label: Headline, name: heading, widget: text, hint: "Press Enter where the headline should break onto a new line." }
+              - { label: Intro paragraph, name: lede, widget: text }
+
+          - label: Showreel (the monitor)
+            name: showreel
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Video, name: video, widget: file, accept: "video/mp4", hint: "MP4, up to 25 MB. 720p is plenty for the monitor." }
+              - { label: Still shown before it plays, name: poster, widget: image, hint: "Wide 16:9 picture." }
+
+          - label: "02 · Services (the three lights)"
+            name: services
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - { label: Line under the heading, name: sub, widget: string }
+              - label: The three services
+                name: items
+                widget: list
+                min: 3
+                max: 3
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Small label, name: tag, widget: string }
+                  - { label: Name, name: title, widget: string }
+                  - { label: Description, name: text, widget: text }
+                  - label: Tags
+                    name: chips
+                    widget: list
+                    max: 4
+                    field: { label: Tag, name: tag, widget: string }
+                  - { label: Picture, name: image, widget: image, hint: "Tall 9:16 picture." }
+              - { label: Note at the bottom, name: aside, widget: text }
+
+          - label: "03 · Selected takes (the work)"
+            name: work
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - label: Takes
+                name: takes
+                widget: list
+                min: 4
+                max: 16
+                label_singular: take
+                summary: "{{fields.shape}} · {{fields.image}}"
+                hint: "Drag to reorder. The fly-through shows them in this order."
+                fields:
+                  - label: Shape
+                    name: shape
+                    widget: select
+                    default: wide
+                    options:
+                      - { label: "Wide (16:9)", value: wide }
+                      - { label: "Tall (9:16)", value: tall }
+                  - { label: Picture, name: image, widget: image, hint: "Up to about 1600 px on the long side keeps the page fast." }
+                  - { label: Clip (optional), name: clip, widget: file, required: false, accept: "video/mp4", hint: "MP4, up to 25 MB. Leave empty to show the picture only." }
+              - { label: Button on the end card, name: endButton, widget: string }
+
+          - label: "04 · Numbers and brands"
+            name: numbers
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - label: The three numbers
+                name: items
+                widget: list
+                min: 3
+                max: 3
+                summary: "{{fields.value}}+ {{fields.label}}"
+                fields:
+                  - { label: Number, name: value, widget: number, value_type: int, min: 0 }
+                  - { label: What it counts, name: label, widget: string }
+              - label: Brands
+                name: brands
+                widget: list
+                field: { label: Brand, name: brand, widget: string }
+
+          - label: "05 · Process (the slate)"
+            name: process
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - { label: Line under the heading, name: sub, widget: string }
+              - label: Steps
+                name: steps
+                widget: list
+                min: 3
+                max: 8
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Step, name: title, widget: string }
+                  - { label: Description, name: text, widget: text }
+              - { label: Note at the bottom, name: aside, widget: text }
+
+          - label: "06 · People and client quotes"
+            name: people
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - label: The two chairs
+                name: founders
+                widget: list
+                min: 2
+                max: 2
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: Role, name: role, widget: string }
+                  - { label: Name, name: name, widget: string }
+                  - { label: Description, name: text, widget: text }
+                  - label: Tags
+                    name: chips
+                    widget: list
+                    max: 4
+                    field: { label: Tag, name: tag, widget: string }
+              - label: Client quotes
+                name: quotes
+                widget: list
+                min: 1
+                max: 6
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: Quote, name: text, widget: text }
+                  - { label: Name, name: name, widget: string }
+                  - { label: Role and company, name: role, widget: string, hint: "End with the company, after a comma." }
+
+          - label: "07 · FAQ"
+            name: faq
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - label: Questions
+                name: items
+                widget: list
+                min: 2
+                max: 10
+                summary: "{{fields.q}}"
+                fields:
+                  - { label: Question, name: q, widget: string }
+                  - { label: Answer, name: a, widget: text }
+
+          - label: "08 · Contact"
+            name: contact
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - { label: Phone, name: phone, widget: string }
+              - { label: Email that receives briefs, name: email, widget: string }
+              - { label: Instagram link, name: instagram, widget: string, required: false }
+              - { label: LinkedIn link, name: linkedin, widget: string, required: false }
+              - { label: YouTube link, name: youtube, widget: string, required: false }
