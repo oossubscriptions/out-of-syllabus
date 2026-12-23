@@ -104,8 +104,14 @@ h3{font-size:clamp(1rem,1.3vw,1.22rem);line-height:1.25}
 .feed__snd:hover{color:var(--acc)}
 .feed__tools{display:inline-flex;align-items:center}
 .feed__full{border-left:1px solid var(--line)}
-.feed video:fullscreen{object-fit:contain;cursor:auto}
-.feed video:-webkit-full-screen{object-fit:contain;cursor:auto}
+html.reel-full,html.reel-full body{overflow:hidden}
+html.reel-full main{z-index:95!important}
+html.reel-full :is(.hud,.rail,.inst,.tags,.leader){visibility:hidden!important}
+html.reel-full .feed{position:fixed!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:auto!important;max-width:none!important;height:100%;margin:0!important;border:0;z-index:95;display:flex;flex-direction:column;background:#000;opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important}
+html.reel-full .feed figcaption{flex:none;min-height:48px;padding:env(safe-area-inset-top,0px) 6px 0 16px!important;font-size:10.5px!important;letter-spacing:.12em!important;justify-content:space-between!important}
+html.reel-full .feed .feed__live{display:inline-flex!important}
+html.reel-full .feed .feed__snd{min-height:48px!important;padding:0 14px!important}
+html.reel-full .feed video{flex:1 1 auto;min-height:0;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;cursor:auto}
 .feed video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
 @keyframes blink{50%{opacity:.25}}
 
@@ -472,7 +478,7 @@ html.motion .end{pointer-events:auto;margin:0;padding:14svh var(--rail) 96px cla
   html.motion .panel--hero .lede{margin-top:12px;font-size:.95rem;line-height:1.45}
   html.motion .cta{margin-top:16px;gap:8px}
   html.motion .cta .btn{flex:1;padding:0 10px}
-  html.motion .feed{left:10px;right:auto;top:106px;bottom:auto;width:min(62vw,250px)}
+  html.motion .feed{left:10px;right:auto;top:106px;bottom:auto;width:min(70vw,290px)}
   html.motion .feed figcaption{padding-left:7px;font-size:7.5px;letter-spacing:.06em}
   html.motion .feed__live i,html.motion .feed__live em{display:none}
   html.motion .feed__snd{min-height:26px;padding:0 5px}
@@ -524,7 +530,7 @@ html.motion .end{pointer-events:auto;margin:0;padding:14svh var(--rail) 96px cla
   html.motion .takes .take{grid-template-columns:108px 1fr}
   html.motion .note__q{min-height:36px;padding-top:7px;padding-bottom:7px}
   html.motion .panel--hero .lede{font-size:.9rem}
-  html.motion .feed{width:min(52vw,200px)}
+  html.motion .feed{width:min(58vw,230px)}
   html.motion .feed__live{display:none}
   html.motion .feed figcaption{justify-content:flex-end}
 }
