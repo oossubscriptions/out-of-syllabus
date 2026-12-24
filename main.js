@@ -903,8 +903,10 @@ function startViewer(THREE, renderer) {
       poses: [[V(-1.5, 1.72, 4.85), V(-3.02, 1.26, 2.5)], [V(-1.85, 1.64, 4.7), V(-3.02, 1.28, 2.5)]] },
     { id: 'process', name: 'Slate · Process', side: 'l', mode: 'drift', pk: 1.25, anchor: () => A.slate,
       poses: [[V(2.14, 1.14, 2.14), V(1.5, .93, 1.2)], [V(1.98, 1.1, 2.22), V(1.5, .93, 1.2)]] },
-    { id: 'people', name: 'Chairs · People', side: 'r', mode: 'step', pk: 1.3, anchor: k => A.chairs[k] || A.chairs[2 + (k % 2)],
-      poses: [[V(2.3, 1.25, 3.3), V(2.55, .84, 1.5)], [V(3.9, 1.25, 3.1), V(3.55, .84, 1.3)], [V(2.88, 1.55, 4.35), V(3.08, .8, 1.4)], [V(3.32, 1.5, 4.45), V(3.08, .8, 1.4)], [V(3.78, 1.6, 4.3), V(3.08, .8, 1.4)]] },
+    { id: 'people', name: 'Chairs · People', side: 'r', mode: 'step', pk: 1.3, anchor: k => (k < 2 ? A.chairs[k] : A.guest),
+      // the two founders' chairs, then the clients' chair once per testimonial, from a slightly different spot each time
+      poses: n => [[V(2.3, 1.25, 3.3), V(2.55, .84, 1.5)], [V(3.9, 1.25, 3.1), V(3.55, .84, 1.3)]].concat(
+        Array.from({ length: Math.max(0, n - 2) }, (_, q) => [V(4.3 - .14 * (q % 3), 1.25 + .03 * (q % 2), 7.3), V(4.44, .84, 5.5)])) },
     { id: 'faq', name: 'Notes · FAQ', side: 'l', mode: 'drift', pk: 1.35, anchor: () => A.datum,
       poses: [[V(-6.6, 5.3, 7.8), V(.4, .5, .2)], [V(-5.2, 5.9, 8.6), V(.4, .5, .2)]] },
     { id: 'contact', name: 'Plan · Contact', side: 'r', mode: 'ease', pk: 1.5, anchor: () => null,
@@ -914,6 +916,7 @@ function startViewer(THREE, renderer) {
   const S = STOPS.map((def, i) => {
     const el = document.getElementById(def.id);
     const stepEls = $$('.step', el);
+    if (typeof def.poses === 'function') def.poses = def.poses(stepEls.length);
     const s = { ...def, i, el, panel: $('[data-panel]', el), stepEls, n: stepEls.length, k: 0, i0: KP.length, top: 0, hold: 1, end: 1,
       countEl: $('[data-count]', el), ticksEl: $('[data-ticks]', el), ticks: [] };
     def.poses.forEach(([p, t, pk]) => { KP.push(p); KT.push(t); KK.push(pk || def.pk); KL.push(def.lift || 0); });
@@ -1553,7 +1556,7 @@ function startViewer(THREE, renderer) {
       else if (so.id === 'work') { fa = fb = 3; fT = 1; }
       else if (so.id === 'numbers') { fa = fb = 7; fT = 1; }
       else if (so.id === 'process') { fa = fb = 8; fT = 1; }
-      else if (so.id === 'people') { fa = so.k === 1 ? 10 : 9; fb = so.k === 0 ? 9 : 10; fT = 1; }
+      else if (so.id === 'people') { fa = fb = so.k < 2 ? 9 + so.k : 12; fT = 1; }
     }
     if (fT && (U.uFocus.value.x !== fa || U.uFocus.value.y !== fb)) { U.uFocus.value.set(fa, fb); focusAmt = Math.min(focusAmt, .12); }
     focusAmt = damp(focusAmt, fT, fT ? 3.2 : 5, dt);
@@ -1788,7 +1791,7 @@ function startViewer(THREE, renderer) {
    kind: 0 base · 1 detail (shown when the object is in focus) · 2 light ray
          3 dust · 4 diffuser glow · 5 take digit · 6 floor
    obj:  0 floor/cables · 1 backdrop · 2 subject · 3 camera · 4-6 lights
-         7 monitor cart · 8 slate · 9-10 chairs · 11 grip
+         7 monitor cart · 8 slate · 9-10 chairs · 11 grip · 12 the clients' chair
    ========================================================= */
 function buildWorld(THREE, Q) {
   const P = [], D = [], E = [];
@@ -2153,7 +2156,7 @@ function buildWorld(THREE, Q) {
   });
 
   /* ----- two director's chairs, names on the back ----- */
-  function chair(obj, pos, yaw, name, label) {
+  function chair(obj, pos, yaw, name, label, guest) {
     set({ obj, part: 0, kind: 0, heat: .42, detail: .5 });
     at(pos, [0, yaw, 0], () => {
       const Wc = .62, Dc = .48, hx = Wc / 2, zf = -Dc / 2, zb = Dc / 2, seat = .5, arm = .72, top = 1.0;
@@ -2171,7 +2174,8 @@ function buildWorld(THREE, Q) {
       quad([-hx, .76, zb], [Wc, 0, 0], [0, .22, 0], 760, .55);
       set({ heat: .55, detail: .9 });
       text(name, [0, .87, zb + .006], .07, 1700, Wc - .1);
-      anchors.chairs.push(wp(hx, top, zb));
+      if (guest) anchors.guest = wp(hx, top, zb);              // the clients' chair is not one of the two the founders' steps count
+      else anchors.chairs.push(wp(hx, top, zb));
       tags.push({ label, pos: wp(0, top + .2, zb), go: 'people' });
     });
   }
@@ -2179,6 +2183,7 @@ function buildWorld(THREE, Q) {
   const CH1 = [2.5, 0, 1.5], CH2 = [3.6, 0, 1.3];
   chair(9, CH1, .18, 'NAVEEN', 'Chair 01');
   chair(10, CH2, -.14, 'ABHISHEK', 'Chair 02');
+  chair(12, [4.4, 0, 5.5], -.12, 'CLIENTS', 'Chair 03 · Clients', true);
   anchors.chairs.push(new THREE.Vector3(CH1[0], .52, CH1[2]), new THREE.Vector3(CH2[0], .52, CH2[2]));
 
   /* ----- dimension lines ----- */
