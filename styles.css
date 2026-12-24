@@ -661,3 +661,4 @@ html.motion[data-gate] .walk,html.motion[data-gate] .sheet,html.motion[data-gate
 
 @media (max-width:760px){html .signals.signals--logos{gap:16px 10px}.sig__logo{width:78%;height:26px}}
 .form__trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (min-width:761px) and (max-width:1100px){html.motion .panel{width:max(300px,34vw)}html.motion .meters{gap:8px}html.motion .meters b{font-size:1rem}.meters i{font-size:.85rem}.meters span{font-size:8.5px;letter-spacing:.05em}}
