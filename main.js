@@ -349,7 +349,7 @@ function startViewer(THREE, renderer) {
   const TOTAL = world.P.length / 3;
 
   const U = {
-    uTime: { value: 0 }, uScan: { value: -99 }, uPx: { value: dpr }, uScale: { value: 1000 }, uSize: { value: 0.0135 },
+    uTime: { value: 0 }, uScan: { value: -99 }, uScan2: { value: 99 }, uGc: { value: V(.3, 2.7, -.2) }, uGr: { value: V(.7526, 0, .6585) }, uPx: { value: dpr }, uScale: { value: 1000 }, uSize: { value: 0.0135 },
     uFocus: { value: new THREE.Vector2(-9, -9) }, uFocusAmt: { value: 0 },
     uGlow: { value: V(.42, .42, .42) }, uRays: { value: V(0, 0, 0) },
     uRayO: { value: V(0, 0, 0) }, uRayD: { value: V(0, 0, -1) }, uBeam: { value: 0 },
@@ -368,7 +368,8 @@ function startViewer(THREE, renderer) {
       attribute vec2 aExtra;
       attribute vec4 aHome;
       uniform float uForm, uNameA;
-      uniform float uTime, uScan, uPx, uScale, uSize;
+      uniform float uTime, uScan, uScan2, uPx, uScale, uSize;
+      uniform vec3 uGc, uGr;
       uniform vec2 uFocus;
       uniform float uFocusAmt;
       uniform vec3 uGlow, uRays;
@@ -434,13 +435,24 @@ function startViewer(THREE, renderer) {
         p += normalize(rel - uRayD*al + vec3(.0001)) * beam * .16 * inName;      // the name parts around the pointer
         float bk = beam * (1. - .7 * inName);
 
+        // the opening scan, in two passes: a rough one that leaves stripes of loose samples, then a fine one back that fills in and trues them up
+        // the beam crosses the screen, so a point is measured by where it stands on the screen
+        vec4 c0 = projectionMatrix * modelViewMatrix * vec4(p, 1.);
+        float su = c0.x / max(c0.w, .001);
+        float coarse = step(fract(su * 38.), .3);
+        float b1 = uScan - su, b2 = su - uScan2;
+        float v1 = smoothstep(0., .012, b1) * coarse, v2 = smoothstep(0., .012, b2);
+        float vis = max(v1, v2);
+        float e1 = exp(-max(b1, 0.) * 20.) * step(0., b1), e2 = exp(-max(b2, 0.) * 15.) * step(0., b2);
+        float edge = max(e1 * coarse, e2);
+        float glint = exp(-max(b1, 0.) * 70.) * step(0., b1) * (1. - coarse) * (1. - v2);
+        float rough = v1 * (1. - v2);
+        p += (vec3(n1, n2, fract(n1*7.3+n2*3.1)) - .5) * edge * .13;                                        // fresh samples are noisy
+        p += (vec3(fract(seed*17.3), fract(seed*29.7), fract(seed*43.1)) - .5) * rough * .075;              // rough ones sit a little off until the fine pass
+
         vec4 mv = modelViewMatrix * vec4(p, 1.);
         gl_Position = projectionMatrix * mv;
         float dist = max(.001, -mv.z);
-
-        float behind = uScan - mix(aHome.x, position.x, fm);
-        float vis = smoothstep(0., .12, behind);
-        float edge = exp(-max(behind, 0.) * 1.5) * vis;
         float pr = length(p.xz - uOrigin.xz);
         float pulse = exp(-abs(pr - uPulse) * 3.5) * step(0., uPulse) * .5;
 
@@ -481,10 +493,10 @@ function startViewer(THREE, renderer) {
         col = mix(col, depthRamp(dn) * (.75 + .25*fract(seed*13.7)), uDepth);
         col = mix(col, thermal(clamp(heat + (fract(seed*7.1)-.5)*.1, 0., 1.)), uTherm);
 
-        col += uAcc * edge * 1.1;
+        col += mix(uAcc, vec3(1.), .35) * (edge * 1.25 + glint);
         col += (uIce * .5 + uAcc * .5) * pulse;
         col = mix(col, mix(vec3(1.), uAcc, .4), bk * .8);
-        a = a * vis + edge * .4 * vis;
+        a = a * vis * (1. - .35 * rough) + edge * .45 * vis + glint * .4;
         a += (bk * .5 + pulse * .22) * vis;
         if (obj > 7.5 && obj < 8.5) { col = mix(col, vec3(1.), uFlash*.8); a += uFlash*.25*vis; }
 
@@ -854,24 +866,28 @@ function startViewer(THREE, renderer) {
 
   /* ---------- the sweep that reveals everything ---------- */
   const SCAN0 = -7.2, SCAN1 = 7.6;
+  // the beam is drawn straight onto the screen: full height, edge to edge, whatever the camera is doing
   const scanMat = new THREE.ShaderMaterial({
     transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
-    uniforms: { uAcc: { value: ACC_ADD }, uA: { value: 1 } },
-    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+    uniforms: { uAcc: { value: ACC_ADD }, uA: { value: 1 }, uDir: { value: 1 }, uHead: { value: -2 }, uW: { value: .26 }, uTime: U.uTime },
+    vertexShader: /* glsl */`
+      varying vec2 vUv; uniform float uHead, uDir, uW;
+      void main(){ vUv = uv; gl_Position = vec4(uHead + (position.x * .5 - .5 * uDir) * uW, position.y, 0., 1.); }`,
     fragmentShader: /* glsl */`
-      varying vec2 vUv; uniform vec3 uAcc; uniform float uA;
+      varying vec2 vUv; uniform vec3 uAcc; uniform float uA, uDir, uTime;
       void main(){
-        float g = pow(1. - vUv.y, 2.);
-        float rule = step(.97, fract(vUv.y * 22.)) * .5 + step(.985, fract(vUv.x * 50.)) * .35;
-        float base = 1. - smoothstep(0., .012, vUv.y);
-        float a = (g * .13 + rule * g * .12 + base * .9) * uA;
+        float x = uDir > 0. ? vUv.x : 1. - vUv.x;                       // 1 at the leading edge
+        float core = smoothstep(.988, 1., x);
+        float glow = pow(x, 9.) * .34;
+        float lines = step(.55, fract(vUv.y * 110. + uTime * 3.));
+        float trail = pow(x, 2.2) * .1 * (.35 + .65 * lines);
+        float a = (core * .95 + glow + trail) * uA * (.9 + .1 * sin(uTime * 47.));
         gl_FragColor = vec4(uAcc, a);
       }`,
   });
-  const scanPlane = new THREE.Mesh(new THREE.PlaneGeometry(13, 4.6), scanMat);
-  scanPlane.rotation.y = Math.PI / 2;
-  scanPlane.position.set(SCAN0, 2.3, 1.2);
+  const scanPlane = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), scanMat);
   scanPlane.frustumCulled = false;
+  scanPlane.renderOrder = 10;
   scene.add(scanPlane);
 
   /* ---------- the journey ---------- */
@@ -984,7 +1000,7 @@ function startViewer(THREE, renderer) {
   let focusAmt = 0, shiftX = 0, shiftY = 0, tagsAmt = 0, mx = 0, my = 0, pmx = 0, pmy = 0, lastMove = -99, overUI = false, beam = 0;
   let pulseAt = 4, frameN = 0, counted = false, paused = false, ik = 1, pcx = -1, pcy = -1;
   let jumpTok = 0, navIdx = -1, lockTok = 0, modeNow = 'points', cursorZoom = false, cursorPick = false;
-  const intro = { scan: SCAN0, k: 1 };
+  const intro = { scan: SCAN0, scan2: 99, dir: 1, k: 1 };
   let gateNow = null, formK = 1;
   const sph = new THREE.Spherical();
   const camPos = V(0, 0, 0), camTgt = V(0, 0, 0), wantPos = V(0, 0, 0), wantTgt = V(0, 0, 0), tmp = V(0, 0, 0), tmp2 = V(0, 0, 0);
@@ -1524,7 +1540,11 @@ function startViewer(THREE, renderer) {
     // uniforms
     U.uTime.value = t;
     U.uScan.value = introDone ? 999 : intro.scan;
-    if (!introDone) scanPlane.position.x = intro.scan;
+    U.uScan2.value = introDone ? -999 : intro.scan2;
+    if (!introDone) {
+      scanMat.uniforms.uDir.value = intro.dir;
+      scanMat.uniforms.uHead.value = intro.dir > 0 ? intro.scan : intro.scan2;
+    }
 
     let fa = -9, fb = -9, fT = 0;
     if (on >= 0) {
@@ -1669,16 +1689,22 @@ function startViewer(THREE, renderer) {
 
   /* ---------- intro: the sweep, timed on the wall clock so a slow tab can never strand it ---------- */
   const skipBtn = $('#skip-intro');
-  const INTRO = { sweep: 2.5, live: 1.15, done: 2.7, settle: 3.6, cap: 4.6, wait: 8 };
+  const INTRO = { p1: 1.1, gap: .12, p2: 1.3, live: 2.45, done: 2.75, settle: 3.6, cap: 4.6, wait: 8 };
+  const bootLabel = $('#boot-label');
+  let scanHalf = 0, introPass = 0;
   const io2 = x => (x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
   let introSec = 0, introLast = 0, introRate = 1, introOn = false, introSettled = false, liveOn = false, introTimer = 0;
   function introApply() {
     const sec = introSec;
-    intro.scan = lerp(SCAN0, SCAN1, io2(clamp((sec - .1) / INTRO.sweep)));
+    const k1 = io2(clamp((sec - .1) / INTRO.p1)), t2 = .1 + INTRO.p1 + INTRO.gap, k2 = io2(clamp((sec - t2) / INTRO.p2));
+    intro.scan = lerp(-scanHalf, scanHalf, k1);
+    intro.scan2 = sec < t2 ? 99 : lerp(scanHalf, -scanHalf, k2);
+    intro.dir = sec < t2 ? 1 : -1;
     intro.k = Math.pow(1 - clamp(sec / INTRO.settle), 3);
-    scanMat.uniforms.uA.value = 1 - clamp((sec - 2.3) / .4);
+    scanMat.uniforms.uA.value = 1 - clamp((sec - (t2 + INTRO.p2 - .12)) / .3);
     if (!introDone) {
-      const k = clamp((intro.scan - SCAN0) / (SCAN1 - SCAN0));
+      const k = k1 * .3 + k2 * .7, pass = sec < t2 ? 1 : 2;
+      if (pass !== introPass && bootLabel) { introPass = pass; bootLabel.textContent = pass === 1 ? 'Pass 1 of 2 · rough' : 'Pass 2 of 2 · fine'; }
       const pct = String(Math.round(k * 100)).padStart(3, '0');
       if (pct !== bootPct.textContent) { bootPct.textContent = pct; roPts.textContent = fmt(TOTAL * k); }
       bootBar.style.transform = `scaleX(${k.toFixed(3)})`;
@@ -1697,6 +1723,8 @@ function startViewer(THREE, renderer) {
   function introStart() {
     if (introOn) return;
     introOn = true;
+    scanHalf = 1.06;                                         // just past each edge of the screen
+    scanMat.uniforms.uW.value = phone ? .5 : .26;
     introLast = performance.now();
     skipBtn.hidden = false;
     introTimer = setInterval(introStep, 100);                // frames or no frames, the clock keeps counting

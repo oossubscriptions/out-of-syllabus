@@ -220,9 +220,9 @@ html.js:not(.flat):not(.motion) .boot{animation:boot-out .01s linear 7s forwards
 @keyframes unhide{to{opacity:1}}
 @keyframes boot-out{to{opacity:0;visibility:hidden}}
 
-.boot{position:fixed;left:50%;top:50%;z-index:35;transform:translate(-50%,-50%);justify-items:center;gap:10px;pointer-events:none;text-align:center;transition:opacity .6s}
+.boot{position:fixed;left:50%;bottom:calc(clamp(28px,12svh,112px) + 66px);z-index:35;transform:translateX(-50%);justify-items:center;gap:10px;pointer-events:none;text-align:center;transition:opacity .6s}
 .boot__label{font:400 10px/1 var(--f-m);letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
-.boot__pct{font:400 clamp(2rem,5vw,3.4rem)/1 var(--f-d);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.boot__pct{font:400 clamp(1.5rem,3vw,2.1rem)/1 var(--f-d);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .boot__pct i{font-style:normal;font-size:.4em;color:var(--acc);margin-left:.2em}
 .boot__bar{width:160px;height:1px;background:var(--line2);overflow:hidden}
 .boot__bar span{display:block;width:100%;height:100%;background:var(--acc);transform:scaleX(0);transform-origin:0 50%}
@@ -465,6 +465,7 @@ html.motion .end{pointer-events:auto;margin:0;padding:14svh var(--rail) 96px cla
   .mode button{min-height:32px;padding:0 9px;font-size:8.5px;letter-spacing:.1em}
   html.motion .mode{background:rgba(2,40,41,.9)}
   html.motion .skipintro{bottom:calc(var(--bar) + 28px)}
+  .boot{bottom:calc(var(--bar) + 92px)}
   html.motion .hud::before{height:128px;background:linear-gradient(rgba(2,40,41,.97) 0,rgba(2,40,41,.97) 100px,rgba(2,40,41,0) 100%)}
 
   html.motion .panel,html.motion .panel--slim,html.motion .panel--wide{left:8px;right:8px;top:auto;bottom:calc(var(--bar) + 8px + env(safe-area-inset-bottom,0px));width:auto;max-height:calc(100svh - var(--bar) - 110px - env(safe-area-inset-bottom,0px));padding:16px 16px 12px;transform:none;overflow:hidden}
