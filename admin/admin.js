@@ -41,7 +41,7 @@
       LIST('steps', 'Steps', [T('title', 'Step'), L('text', 'Description')], { min: 3, max: 8, one: 'step', title: 'title', blank: { title: '', text: '' } }),
       L('aside', 'Note at the bottom')] },
     { key: 'people', n: '06', label: 'People and quotes', help: 'The two chairs, and what clients say.', fields: [
-      T('heading', 'Heading'),
+      T('heading', 'Heading'), T('clientsHeading', 'Heading on the client quotes', { hint: 'Shown in place of the heading while a client quote is on screen.' }),
       LIST('founders', 'The two chairs', [T('name', 'Name'), T('role', 'Role'), L('text', 'Description'), TAGS('chips', 'Tags', { max: 4 })], { min: 2, max: 2, one: 'person', title: 'name' }),
       LIST('quotes', 'Client quotes', [L('text', 'Quote'), T('name', 'Name'), T('role', 'Role and company', { hint: 'End with the company, after a comma.' })], { min: 1, max: 6, one: 'quote', title: 'name', blank: { text: '', name: '', role: '' } })] },
     { key: 'faq', n: '07', label: 'FAQ', help: 'Questions people ask before booking.', fields: [
