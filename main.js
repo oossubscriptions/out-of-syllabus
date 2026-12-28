@@ -359,6 +359,8 @@ function startViewer(THREE, renderer) {
     uClap: { value: 0.34 }, uHinge: { value: world.hinge }, uAxis: { value: world.hingeAxis },
     uTake: { value: 0 }, uFlash: { value: 0 }, uSubject: { value: 1 }, uGain: { value: 1 },
     uForm: { value: 1 }, uNameA: { value: .4 },
+    uLit: { value: V(1, 1, 1) }, uGateC: { value: V(0, 0, 0) }, uGateR: { value: V(1, 0, 0) }, uGateW: { value: 1 },
+    uTorch: { value: new THREE.Vector2(0, 0) }, uTorchA: { value: 0 }, uAspect: { value: 1 },
   };
 
   const points = new THREE.Points(geo, new THREE.ShaderMaterial({
@@ -367,7 +369,9 @@ function startViewer(THREE, renderer) {
       attribute vec4 aData;
       attribute vec2 aExtra;
       attribute vec4 aHome;
-      uniform float uForm, uNameA;
+      uniform float uForm, uNameA, uGateW, uTorchA, uAspect;
+      uniform vec3 uLit, uGateC, uGateR;
+      uniform vec2 uTorch;
       uniform float uTime, uScan, uScan2, uPx, uScale, uSize;
       uniform vec3 uGc, uGr;
       uniform vec2 uFocus;
@@ -438,7 +442,7 @@ function startViewer(THREE, renderer) {
         // the opening scan, in two passes: a rough one that leaves stripes of loose samples, then a fine one back that fills in and trues them up
         // the beam crosses the screen, so a point is measured by where it stands on the screen
         vec4 c0 = projectionMatrix * modelViewMatrix * vec4(p, 1.);
-        float su = c0.x / max(c0.w, .001);
+        float su = c0.x / max(c0.w, .001), sv = c0.y / max(c0.w, .001);
         float coarse = step(fract(su * 38.), .3);
         float b1 = uScan - su, b2 = su - uScan2;
         float v1 = smoothstep(0., .012, b1) * coarse, v2 = smoothstep(0., .012, b2);
@@ -482,6 +486,17 @@ function startViewer(THREE, renderer) {
         sz = mix(sz, 1., inName);
         col = mix(col, mix(uIce * (.78 + .22 * fract(seed*13.7)), uAcc, step(.93, fract(seed*61.7))), inName);
         if (kind > 5.5) a *= mix(.55, 1., uForm);
+        // lights up: the name stands in the dark until the three set lights come on, and a torch follows the pointer
+        if (inName > .001){
+          float un = dot(aHome.xyz - uGateC, uGateR) / max(uGateW * .5, .001);
+          vec3 lg = exp(-pow((vec3(un) - vec3(-.66, 0., .66)) / .5, vec3(2.))) * uLit;
+          float lit = clamp(1.5 * (lg.x + lg.y + lg.z), 0., 1.);
+          vec2 td = (vec2(su, sv) - uTorch) * vec2(uAspect, 1.);
+          float tor = exp(-dot(td, td) / .04) * uTorchA;
+          a = mix(a, a * min(1.3, .24 + .76 * lit + tor * .95), inName);
+          col = mix(col, mix(col, uAcc, .55), tor * inName);
+          sz *= 1. + .3 * tor * inName;
+        }
 
         col = mix(col, uAcc, f * .82);
         a *= mix(1., .28, uFocusAmt * (1. - isF));
@@ -581,6 +596,7 @@ function startViewer(THREE, renderer) {
     }
     homeAttr.needsUpdate = true;
     GATE.w = wide; GATE.h = wide * ratio; GATE.sy = phone ? .05 : .06;
+    U.uGateC.value.copy(GATE.c); U.uGateR.value.copy(R); U.uGateW.value = wide;
     GATE.p.copy(GATE.c).addScaledVector(GATE.dir, GATE.d); GATE.p.y -= .9;
     // as many points as it takes to read as a cloud, not a solid: fewer points or bigger letters, brighter points
     U.uNameA.value = clamp((phone ? 1.95 : 1.45) * n * Math.pow(k * focal / GATE.d, 2) / (face * .8 + 1), .1, .78);
@@ -889,6 +905,45 @@ function startViewer(THREE, renderer) {
   scanPlane.frustumCulled = false;
   scanPlane.renderOrder = 10;
   scene.add(scanPlane);
+
+  /* ---------- lights up: three beams drop onto the name, and a torch glow follows the pointer ---------- */
+  const litMat = new THREE.ShaderMaterial({
+    uniforms: { uCol: { value: ICE }, uAcc: { value: ACC_ADD }, uLit: U.uLit, uK: { value: 0 }, uAspect: U.uAspect, uTime: U.uTime,
+      uTorch: U.uTorch, uTorchA: U.uTorchA, uPool: { value: [new THREE.Vector2(), new THREE.Vector2(), new THREE.Vector2()] }, uPoolW: { value: .2 } },
+    vertexShader: /* glsl */`
+      varying vec2 vN;
+      void main(){ vN = position.xy; gl_Position = vec4(position.xy, 0., 1.); }`,
+    fragmentShader: /* glsl */`
+      varying vec2 vN;
+      uniform vec3 uCol, uAcc, uLit; uniform float uK, uAspect, uTime, uTorchA, uPoolW; uniform vec2 uTorch; uniform vec2 uPool[3];
+      float cone(vec2 pool, float lean){
+        vec2 apex = vec2(pool.x + lean, 1.3);
+        float ty = (apex.y - vN.y) / (apex.y - pool.y);                 // 0 at the lamp, 1 where it lands
+        float ax = mix(apex.x, pool.x, ty), w = mix(.02, uPoolW, clamp(ty, 0., 1.4));
+        float d = (vN.x - ax) / w;
+        float dust = .8 + .2 * sin(vN.x * 70. + vN.y * 9. + uTime * .6) * sin(vN.y * 23. - uTime * .35);
+        return exp(-d * d * 1.6) * smoothstep(1.45, .95, ty) * mix(1., .55, clamp(ty, 0., 1.)) * dust;
+      }
+      void main(){
+        float b = cone(uPool[0], -.34) * uLit.x + cone(uPool[1], .05) * uLit.y + cone(uPool[2], .36) * uLit.z;
+        vec2 td = (vN - uTorch) * vec2(uAspect, 1.);
+        float tor = exp(-dot(td, td) / .05) * uTorchA;
+        vec3 c = uCol * b * .13 + mix(uCol, uAcc, .5) * tor * .07;
+        gl_FragColor = vec4(c * uK, 1.);
+      }`,
+    transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
+  });
+  const litPlane = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), litMat);
+  litPlane.frustumCulled = false;
+  litPlane.renderOrder = 9;
+  litPlane.visible = false;
+  scene.add(litPlane);
+  const LIT_AT = [.3, .78, 1.26], litPt = V(0, 0, 0);
+  // a lamp striking: it catches, drops, and holds
+  const strike = x => (x <= 0 ? 0 : x < .06 ? .85 : x < .13 ? .12 : x < .2 ? 1 : x < .27 ? .45 : 1);
+  let litStart = reduced ? -99 : 1e9, litAvg = reduced ? 1 : 0, bgD = -1, torchSeen = -99, torchX = 0, torchY = 0;
+  if (!reduced) U.uLit.value.set(0, 0, 0);
+  window.addEventListener('pointermove', e => { torchX = e.clientX / W * 2 - 1; torchY = 1 - e.clientY / H * 2; torchSeen = t; }, { passive: true });
 
   /* ---------- the journey ---------- */
   const A = world.anchors;
@@ -1546,6 +1601,29 @@ function startViewer(THREE, renderer) {
 
     // uniforms
     U.uTime.value = t;
+    // lights up
+    const gateK = 1 - formK, lv = U.uLit.value, ls = t - litStart;
+    lv.set(strike(ls - LIT_AT[0]), strike(ls - LIT_AT[1]), strike(ls - LIT_AT[2]));
+    litAvg = (lv.x + lv.y + lv.z) / 3;
+    U.uAspect.value = W / H;
+    const litShow = gateK > .01 && introDone;
+    litPlane.visible = litShow;
+    if (litShow) {
+      litMat.uniforms.uK.value = gateK * (1 - Math.max(U.uDepth.value, U.uTherm.value));
+      const hw = GATE.w / 2, R = U.uGateR.value;
+      for (let i = 0; i < 3; i++) {
+        const u = (i - 1) * .66 * hw;
+        litPt.set(GATE.c.x + R.x * u - .3, GATE.c.y, GATE.c.z + R.z * u + .2).project(camera);
+        litMat.uniforms.uPool.value[i].set(litPt.x, litPt.y);
+      }
+      litMat.uniforms.uPoolW.value = Math.abs(litMat.uniforms.uPool.value[2].x - litMat.uniforms.uPool.value[0].x) * .3;
+      // the torch follows the pointer; left alone, it wanders across the name by itself
+      const mid = litMat.uniforms.uPool.value[1], span = Math.abs(litMat.uniforms.uPool.value[2].x - litMat.uniforms.uPool.value[0].x);
+      const own = t - torchSeen < 3.5;
+      const tx = own ? torchX : mid.x + Math.sin(t * .55) * span * .7, ty = own ? torchY : mid.y + Math.sin(t * .83 + 1) * .08;
+      U.uTorch.value.set(damp(U.uTorch.value.x, tx, own ? 14 : 2.5, dt), damp(U.uTorch.value.y, ty, own ? 14 : 2.5, dt));
+    }
+    U.uTorchA.value = damp(U.uTorchA.value, litShow ? 1 : 0, 3, dt);
     U.uScan.value = introDone ? 999 : intro.scan;
     U.uScan2.value = introDone ? -999 : intro.scan2;
     if (!introDone) {
@@ -1689,7 +1767,8 @@ function startViewer(THREE, renderer) {
     }
 
     const mk = Math.max(U.uDepth.value, U.uTherm.value);             // depth and thermal are read with the room lights down
-    if (Math.abs(mk - bgK) > .002) { bgK = mk; U.uBg.value.lerpVectors(BG, BG_MODE, mk); renderer.setClearColor(clearCol.setRGB(U.uBg.value.x, U.uBg.value.y, U.uBg.value.z, THREE.SRGBColorSpace), 1); }
+    const dk = (1 - litAvg) * (1 - formK) * 1;   // the room is dark until the lights strike
+    if (Math.abs(mk - bgK) > .002 || Math.abs(dk - bgD) > .004) { bgK = mk; bgD = dk; U.uBg.value.lerpVectors(BG, BG_MODE, mk).multiplyScalar(1 - .55 * dk); renderer.setClearColor(clearCol.setRGB(U.uBg.value.x, U.uBg.value.y, U.uBg.value.z, THREE.SRGBColorSpace), 1); }
     renderer.render(scene, camera);
   }
   gsap.ticker.add(frameTick);
@@ -1739,6 +1818,7 @@ function startViewer(THREE, renderer) {
   }
   function introEnd() {
     introDone = true;
+    litStart = t;
     scanPlane.visible = false;
     roPts.textContent = fmt(TOTAL * QL[ql].keep);
     bootPct.textContent = '100';
