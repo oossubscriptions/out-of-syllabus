@@ -5,7 +5,7 @@
    Without WebGL, GSAP or motion, the page stays a plain document.
    ========================================================= */
 
-import { loadContent, sized } from './content.js?v=11';
+import { loadContent, sized } from './content.js?v=12';
 const CONTENT = await loadContent();                         // the editable wording and media go on the page before anything reads it
 
 const root = document.documentElement;
@@ -1054,6 +1054,10 @@ function startViewer(THREE, renderer) {
     if (s.countEl) s.countEl.textContent = `${pad2(k + 1)} / ${pad2(s.n)}`;
     s.ticks.forEach((b, i) => flag(b, 'aria-current', i === k));
     if (s.nav) { flag(s.nav[0], 'aria-disabled', k === 0); flag(s.nav[1], 'aria-disabled', k === s.n - 1); }
+    if (s.id === 'people') {                                  // the testimonial steps carry their own heading
+      const h = $('#h-people'), quote = s.stepEls[k].classList.contains('quote');
+      if (h && h.dataset.main) h.textContent = quote && h.dataset.clients ? h.dataset.clients : h.dataset.main;
+    }
     if (s.id === 'faq') openNote(k);
     if (s.id === 'work') workPhase(s);
     if (curOn !== s.i) return;

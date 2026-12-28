@@ -286,6 +286,7 @@
   },
   "people": {
     "heading": "Two chairs. The names are on the back.",
+    "clientsHeading": "The third chair is for our clients.",
     "founders": [
       {
         "role": "Co-founder",

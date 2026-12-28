@@ -84,6 +84,8 @@ function apply(c) {
 
   const pp = c.people || {}, quotes = (pp.quotes || []).filter(q => q && q.text);
   set('#h-people', pp.heading);
+  const hp = $('#h-people');
+  if (hp) { hp.dataset.main = hp.textContent; if (pp.clientsHeading) hp.dataset.clients = pp.clientsHeading; }
   const founders = $$('#people .person');
   founders.forEach((li, i) => { const d = (pp.founders || [])[i]; if (!d) return;
     li.dataset.label = d.name || li.dataset.label;
@@ -94,7 +96,7 @@ function apply(c) {
     quotes.forEach((q, i) => { const li = el('li', 'step quote'); li.dataset.label = `${q.name}, ${String(q.role || '').split(',').pop().trim()}`;
       const bq = el('blockquote'); bq.append(el('p', '', q.text));
       const by = el('p', 'quote__by'); by.append(el('b', '', q.name), ' ' + (q.role || ''));
-      li.append(el('p', 'step__tag', `Pinned note ${pad2(i + 1)} · From a client`), bq, by); ol.append(li); });
+      li.append(el('p', 'step__tag', `Client ${pad2(i + 1)}`), bq, by); ol.append(li); });
     set('#people [data-count]', `01 / ${pad2(founders.length + quotes.length)}`);
   }
 
